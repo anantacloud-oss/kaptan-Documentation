@@ -1,17 +1,16 @@
 ---
 layout: default
-title: Create Stack from axio.yaml
-parent: Stacks
+title: Optimize Overview
+parent: Optimize
 nav_order: 1
-permalink: /axio/stack/from-axio/
+permalink: /kaptan/optimize/overview/
 ---
-
 
 <link rel="stylesheet" href="{{ '/assets/css/stack-axio.css' | relative_url }}">
 
-# Create a Stack from `axio.yaml`
+# Optimize Overview
 
-Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses the manifest and imports placement, runtime, variables, secrets, policies, and runner settings — then you review and create the stack.
+Open the **Kubernetes Optimization Center** to see estimated Kubernetes spend, savings opportunities, waste, and remediation—scoped to your organization and optional cluster filter.
 
 <div class="important-box">
   <div class="important-header">
@@ -20,11 +19,16 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
   </div>
 
   <p>
-    <strong><code>axio.yaml</code> is not Platform as Code.</strong> Stack blueprints live in IaC repositories and describe how to provision a stack (variables, runtime, workflow). PaC manifests under <code>platform-config/</code> declare organization resources such as projects, workspaces, and environments. See <a href="{{ '/axio/organization/overview/' | relative_url }}">Organization overview</a>.
+    <strong>Optimize (FinOps) is not platform billing.</strong> Subscription and Stripe billing live under
+    <strong>Administration → Settings → Billing</strong>. Optimize reads workload allocation via
+    <strong>OpenCost</strong> (and related FinOps APIs)—it does not invent dollar amounts when data is missing.
   </p>
 
   <p>
-    <strong>This path is different from Manual setup.</strong> Manual setup walks through repository, engine, backend, workflow, and policies in the Axio UI and does <strong>not</strong> read <code>axio.yaml</code> during creation. Use <strong>From axio.yaml</strong> when your repository already contains a manifest.
+    <strong>Optimize Overview is different from Cost Sources.</strong> Overview is the executive dashboard at
+    <code>/optimize</code>. <strong>Cost Sources</strong> (<code>/optimize/cost-intelligence</code>) is where you
+    configure cloud billing ingestion, accounts, and data health (Phase 1). Start on Overview for fleet K8s waste;
+    use Cost Sources when you need vendor billing pipelines.
   </p>
 </div>
 
@@ -39,11 +43,11 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
 </div>
 
 <ul>
-<li>Permission to create stacks (<strong>Member</strong> or higher with <code>iac:manage</code> in the target project, workspace, or environment scope).</li>
-<li>A valid <code>axio.yaml</code> or <code>axio.yml</code> file on your computer.</li>
-<li>The <strong>Project</strong>, <strong>Team workspace</strong>, and <strong>Environment</strong> named in the manifest <code>placement</code> section must already exist in Axio (or match defaults such as <em>Default Project</em> / <em>Default Workspace</em>).</li>
-<li>If the manifest declares <code>runtime.cloud.provider</code>, a matching cloud credential must exist under <strong>Administration → Integrations → Cloud providers</strong>, or you select one on the review step.</li>
-<li>Optional: if the manifest includes a <code>sourceControl</code> block, the named Git connection must exist under <strong>Administration → Integrations → Source Control</strong>.</li>
+<li>Sign in with your <strong>Organization ID</strong> and a role that can read FinOps data (typically <strong>Member</strong> or higher with cost read permissions).</li>
+<li>At least one <strong>connected</strong> cluster in Fleet for workload scans and allocation (cluster agent or live API).</li>
+<li>For non-zero cost estimates: install <strong>OpenCost</strong> (with Prometheus) from <strong>Marketplace / Plugins</strong>, or follow the banner links on the overview when allocation is unavailable.</li>
+<li>Optional: select a single cluster in the global cluster scope (or Overview filters) to narrow KPIs and charts.</li>
+<li>Enterprise operators may also use <code>kaptan optimize</code> CLI commands against the same control-plane APIs.</li>
 </ul>
 
 </div>
@@ -52,11 +56,11 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
 
   <div class="axio-hero">
     <div>
-      <div class="axio-eyebrow">STACK CREATION</div>
-      <h2>Create Stack from <span>axio.yaml</span></h2>
+      <div class="axio-eyebrow">FINOPS / OPTIMIZE</div>
+      <h2>Kubernetes <span>Optimization Center</span></h2>
       <p>
-        Go to <strong>Stacks → New Stack</strong> and choose <strong>From axio.yaml</strong>.
-        Upload your manifest — Axio validates it and pre-fills the review screen.
+        Go to <strong>Optimize → Optimize Overview</strong> (<code>/optimize</code>).
+        Set the time window, refresh live FinOps data, then act on recommendations and remediation.
       </p>
     </div>
 
@@ -65,33 +69,34 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
   <div class="axio-info">
     <span class="axio-info-icon">i</span>
     <div>
-      <strong>The axio.yaml file defines your stack blueprint.</strong>
+      <strong>Live data comes from the FinOps dashboard API.</strong>
       <p>
-        Required fields include <code>metadata.name</code>, <code>runtime.iac.engine</code>, and
-        <code>runtime.iac.version</code>. When a cloud provider is declared, <code>runtime.cloud.credential</code>
-        (or <code>credentialId</code>) and <code>runtime.cloud.region</code> are required as well.
+        The UI loads <code>/api/finops/dashboard</code> with your selected window (for example <code>30d</code>).
+        KPIs include estimated K8s cost, potential savings, realized savings, resource waste %, and optimization
+        opportunity counts—with trends compared to the prior period. Empty or zero states mean connectivity or
+        OpenCost is not ready yet, not placeholder production metrics.
       </p>
     </div>
   </div>
 
   <div class="axio-layout">
 
-    <aside class="axio-steps" aria-label="Stack creation steps">
+    <aside class="axio-steps" aria-label="Optimize overview steps">
       <div class="axio-section-title">Steps</div>
 
       <button class="axio-step active" data-step="1">
         <span class="axio-step-number">1</span>
         <span>
-          <strong>Upload axio.yaml</strong>
-          <small>Choose <code>axio.yaml</code> or <code>axio.yml</code> from your computer.</small>
+          <strong>Scope &amp; connect data</strong>
+          <small>Choose time window, confirm Fleet connection, install OpenCost if prompted.</small>
         </span>
       </button>
 
       <button class="axio-step" data-step="2">
         <span class="axio-step-number">2</span>
         <span>
-          <strong>Review &amp; Create</strong>
-          <small>Confirm imported placement, runtime, credentials, variables, and policies — then create the stack.</small>
+          <strong>Review &amp; act</strong>
+          <small>Read KPIs and charts—then open Recommendations, Scheduling, or Remediation.</small>
         </span>
       </button>
     </aside>
@@ -100,28 +105,35 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
 
       <div class="axio-card-header">
         <div>
-          <div class="axio-card-kicker">Create Stack</div>
-          <h3>From `axio.yaml`</h3>
+          <div class="axio-card-kicker">Optimize Overview</div>
+          <h3>Kubernetes Optimization Center</h3>
         </div>
         <div class="axio-progress"><span id="progressBar"></span></div>
       </div>
 
       <div class="axio-form-step active" data-panel="1">
-        <label>Stack blueprint file <em>*</em></label>
+        <label>Time window <em>*</em></label>
         <div class="axio-input-with-icon">
-          <input type="text" value="axio.yaml" aria-label="Manifest file" readonly>
+          <input type="text" value="Last 30 days (30d)" aria-label="Time window" readonly>
         </div>
 
         <div class="axio-step-help">
-          Click <strong>Choose file</strong> and select <code>axio.yaml</code> or <code>axio.yml</code>.
-          Axio parses the file immediately and shows validation errors if anything is missing or invalid.
+          Use the header control to switch between <strong>7d</strong>, <strong>30d</strong>, and calendar-aligned
+          windows. Click <strong>Refresh</strong> to reload FinOps estimate, burn, savings, and recommendations.
+          If a warning banner appears, follow <strong>Install OpenCost</strong> or <strong>Fleet connection</strong>.
+        </div>
+
+        <motion label="Cluster scope" style="display:block;margin-top:12px;">
+        <label>Cluster scope</label>
+        <div class="axio-input-with-icon">
+          <input type="text" value="All clusters (or select one connected cluster)" aria-label="Cluster scope" readonly>
         </div>
 
         <div class="axio-found">
           <span>✓</span>
           <div>
-            <strong>Manifest loaded</strong>
-            <small>Placement, runtime, variables, secrets, and policies imported from the file.</small>
+            <strong>Scope ready</strong>
+            <small>Overview uses tenant-scoped FinOps APIs; cluster filter passes <code>clusterId</code> when set.</small>
           </div>
         </div>
 
@@ -129,31 +141,31 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
 
       <div class="axio-form-step" data-panel="2">
         <div class="axio-review">
-          <div><span>Project</span><strong>Abcd Corp</strong></div>
-          <div><span>Team workspace</span><strong>platform-team</strong></div>
-          <div><span>Environment</span><strong>Development</strong></div>
-          <div><span>Stack name</span><strong>my-app-stack</strong></div>
-          <div><span>IaC engine</span><strong>Terraform 1.9.5</strong></div>
-          <div><span>Cloud provider</span><strong>AWS · us-east-1</strong></div>
-          <div><span>Cloud credential</span><strong>abcd-aws-prod</strong></div>
-          <div><span>Variables / policies</span><strong>3 variables · 1 policy pack</strong></div>
+          <div><span>Estimated K8s cost</span><strong>$12,430 / period</strong></div>
+          <div><span>Potential savings</span><strong>$1,840 / mo</strong></div>
+          <div><span>Realized savings</span><strong>$420 / mo (ledger)</strong></div>
+          <div><span>Resource waste</span><strong>18%</strong></div>
+          <div><span>Opportunities</span><strong>24 (6 High · 11 Med · 7 Low)</strong></div>
+          <div><span>Cost trend</span><strong>Current vs previous period bars</strong></div>
+          <div><span>Top panels</span><strong>Namespace donut · Utilization · Savings realization · Workload efficiency</strong></div>
+          <div><span>Quick links</span><strong>Recommendations · Smart Scheduling · Autoscaling · Remediation</strong></div>
         </div>
 
         <div class="axio-auto">
           <span>✓</span>
           <div>
-            <strong>Axio resolves placement from the manifest</strong>
+            <strong>Kaptan ties overview to deeper Optimize routes</strong>
             <small>
-              Values come from <code>placement.project</code>, <code>placement.workspace</code>, and
-              <code>placement.environment</code> (names or IDs). Stack name comes from <code>metadata.name</code>.
+              Each KPI links to a child page: Cost Explorer, Recommendations, Reports, Resource Atlas, and more under
+              the <strong>Optimize</strong> sidebar.
             </small>
           </div>
         </div>
 
         <div class="axio-step-help">
-          If the manifest declares a cloud provider but the credential name does not match an existing connection,
-          select the correct credential on this step before creating the stack. Workflow templates are chosen when
-          you <strong>Run stack</strong>, not during creation.
+          Potential savings are <em>projected</em> from open recommendations (deduped per workload)—not realized until
+          you apply and verify actions in <strong>Remediation</strong>. Utilization gauges require Prometheus when
+          OpenCost/prometheus paths are healthy.
         </div>
       </div>
 
@@ -168,22 +180,25 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
   <div class="axio-complete" id="completeMessage">
     <span class="axio-check">✓</span>
     <div>
-      <strong>That's it!</strong>
-      <span>Your stack is created and appears in the Stacks inventory.</span>
+      <strong>You're oriented on Optimize.</strong>
+      <span>Drill into Recommendations or Cost Explorer to execute your FinOps workflow.</span>
     </div>
   </div>
 
   <div class="axio-reference">
     <div class="axio-reference-icon">&lt;/&gt;</div>
     <div>
-      <strong>Repository &amp; file location</strong>
+      <strong>Optimize navigation map</strong>
       <p>
-        For upload-based creation, Git is optional. To tie the stack to a repository, include a
-        <code>sourceControl</code> block in the manifest (connection, repository, branch/tag/commit, and
-        <code>workingDirectory</code>). When Axio discovers manifests from Git, it looks for
-        <code>axio.yaml</code> or <code>axio.yml</code> at the repository root <strong>or</strong> under the
-        configured working directory (for example <code>terraform/axio.yaml</code>). After creation, use
-        <strong>Sync from repository</strong> on the stack detail page to pull manifest updates.
+        From the sidebar under <strong>Optimize</strong>: <strong>Resource Atlas</strong> (inventory),
+        <strong>Cost Explorer</strong> (allocation and burn),
+        <strong>Cost Sources</strong> (billing ingestion),
+        <strong>Recommendations</strong> (rightsizing),
+        <strong>Smart Scheduling</strong> (off-hours),
+        <strong>Autoscaling</strong> (HPA/VPA health),
+        <strong>Remediation</strong> (applied actions),
+        <strong>Rules &amp; Policies</strong> (FinOps governance),
+        and <strong>Reports</strong> (exports). The Operations Hub cost card also links here when FinOps is configured.
       </p>
     </div>
   </div>
@@ -191,17 +206,16 @@ Upload a valid **`axio.yaml`** or **`axio.yml`** stack blueprint. Axio parses th
   <div class="axio-best-practices">
     <h3>Best Practices</h3>
     <ul>
-      <li>Keep <code>axio.yaml</code> in the repository root or the IaC working directory referenced by <code>sourceControl.workingDirectory</code>.</li>
-      <li>Use meaningful values for <code>metadata.name</code> and <code>metadata.description</code>.</li>
-      <li>Declare explicit cloud credentials in the manifest — Axio does not auto-select ambient runner credentials.</li>
-      <li>Store sensitive values using Axio secrets or secret references in the manifest, not plain text.</li>
-      <li>Review imported variables, policies, and runner targeting on the review step before clicking <strong>New stack</strong>.</li>
-      <li>Prefer <strong>From axio.yaml</strong> for GitOps-style stacks; use <a href="{{ '/axio/stack/manual-step/' | relative_url }}">Manual setup</a> only when no manifest exists yet.</li>
+      <li>Register and connect clusters in <strong>Platform → Fleet</strong> before expecting workload inventory.</li>
+      <li>Install OpenCost from Marketplace and confirm Prometheus reachability—overview banners call out gaps explicitly.</li>
+      <li>Use <strong>7d</strong> for tactical burn reviews and <strong>30d</strong> for steering-committee views.</li>
+      <li>Triage <strong>High</strong> recommendations first; track realized savings in <strong>Reports</strong> after remediation.</li>
+      <li>Pair rightsizing with <strong>Smart Scheduling</strong> for non-production environments.</li>
+      <li>Keep sensitive production changes behind your normal change-management and policy gates—Optimize proposes; humans (or approved workflows) apply.</li>
     </ul>
   </div>
 
 </div>
-
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -229,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     progress.style.width = ((current - 1) / (TOTAL_STEPS - 1)) * 100 + "%";
     prev.style.visibility = current === 1 ? "hidden" : "visible";
-    next.textContent = current === TOTAL_STEPS ? "New stack" : "Continue";
+    next.textContent = current === TOTAL_STEPS ? "Open recommendations" : "Continue";
 
     if (current < TOTAL_STEPS) {
       complete.classList.remove("show");
@@ -259,22 +273,21 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-
 <div class="page-navigation">
 
 <a
 class="nav-button previous"
-href="{{ '/axio/organization/environment/create-environment-platform-as-code/' | relative_url }}">
+href="{{ '/kaptan/platform/fleet/' | relative_url }}">
 
-← Create Environment using Platform as Code
+← Fleet from the UI
 
 </a>
 
 <a
 class="nav-button next"
-href="{{ '/axio/stack/manual-step/' | relative_url }}">
+href="{{ '/kaptan/optimize/cost-explorer/' | relative_url }}">
 
-Create Stack manually →
+Cost Explorer →
 
 </a>
 

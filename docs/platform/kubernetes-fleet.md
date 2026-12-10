@@ -4,7 +4,7 @@ title: Fleet from UI
 parent: Platform
 grand_parent: Kaptan
 nav_order: 2
-permalink: /kaptan/platform/fleet/kubernetes-fleet/
+permalink: /kaptan/platform/overview/fleet/kubernetes-fleet/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">

@@ -726,7 +726,7 @@ href="{{ '/kaptan/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/platform/optimize/operationshub/' | relative_url }}">
+href="{{ '/kaptan/platform/optimize/operations-hub/' | relative_url }}">
 
 Create Project using UI →
 

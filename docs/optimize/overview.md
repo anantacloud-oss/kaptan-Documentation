@@ -123,7 +123,7 @@ Open the **Kubernetes Optimization Center** to see estimated Kubernetes spend, s
           If a warning banner appears, follow <strong>Install OpenCost</strong> or <strong>Fleet connection</strong>.
         </div>
 
-        <motion label="Cluster scope" style="display:block;margin-top:12px;">
+        
         <label>Cluster scope</label>
         <div class="axio-input-with-icon">
           <input type="text" value="All clusters (or select one connected cluster)" aria-label="Cluster scope" readonly>

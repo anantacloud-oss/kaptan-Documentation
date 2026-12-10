@@ -618,8 +618,8 @@ Results combine <strong>runtime image analysis</strong> with optional <strong>Tr
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/security/governance/' | relative_url }}">
-        ← Governance
+        href="{{ '/kaptan/optimize/smart-scheduling/' | relative_url }}">
+        ← Smart Scheduling
     </a>
 
     <a class="nav-button next"

@@ -12,7 +12,7 @@ permalink: /kaptan/platform/fleet/kubernetes-fleet/
     <img src="{{ '/assets/icons/layers.svg' | relative_url }}"
          class="page-icon"
          alt="Fleet">
-    Fleet from the UI
+    Fleet 
 </h1>
 
 <p class="page-description">

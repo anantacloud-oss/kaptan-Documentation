@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Developer Portal
+title: Optimize
 nav_order: 2
 has_children: true
 permalink: /kaptan/optimize/

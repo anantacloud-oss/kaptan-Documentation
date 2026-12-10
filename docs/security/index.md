@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Platform
+title: Security
 nav_order: 4
 has_children: true
 permalink: /kaptan/security/

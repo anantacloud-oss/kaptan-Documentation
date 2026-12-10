@@ -275,7 +275,7 @@ Policy content and enforcement span three engines plus operational wrappers:
 
       <span class="approval-flow-arrow" aria-hidden="true">→</span>
 
-      <motion class="approval-flow-step approval-flow-step-purple">
+      <div class="approval-flow-step approval-flow-step-purple">
         <span class="approval-flow-index">03</span>
         <strong>Change proposed</strong>
         <span class="approval-flow-caption">GitOps · deploy · apply</span>

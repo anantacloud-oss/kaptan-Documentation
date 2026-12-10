@@ -8,9 +8,9 @@ permalink: /kaptan/platform/opeartions-hub/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/organization/platform/opeartions-hub/' | relative_url }}");
+window.location.replace("{{ '/kaptan/platform/opeartions-hub/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/organization/platform/opeartions-hub/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/kaptan/platform/opeartions-hub/' | relative_url }}">
 </noscript>

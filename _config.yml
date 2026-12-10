@@ -1,9 +1,9 @@
 title: Documentation
-description: Documentation for Axio
+description: Documentation for Kaptan
 
 theme: just-the-docs
 
-url: "https://developer.anantacloud.com"
+url: ""
 baseurl: ""
 
 permalink: pretty

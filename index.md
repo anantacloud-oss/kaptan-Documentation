@@ -1,22 +1,22 @@
 ---
 layout: default
-title: "Axio: Unified Platform Engineering Platform"
-description: "Axio is an open-source platform engineering platform by Ananta Cloud that unifies infrastructure, Kubernetes, DevOps, security, and governance into a single developer experience."
-permalink: /axio/
+title: "Kaptan: Unified Kubernetes Operations Platform"
+description: "Kaptan is an open-core Kubernetes operations and platform engineering control plane by Ananta Cloud that unifies cluster operations, GitOps, policy, observability, workflows, and AI into a single developer experience."
+permalink: /kaptan/
 nav_order: 1
 ---
 
-# **Welcome to Axio**
+# **Welcome to Kaptan**
 
 <p style="font-size:18px; color:#2563eb; margin-top:14px;">
-<strong>AI-powered Intelligent Control Plane for Modern Platform Engineering</strong>
+<strong>AI-powered Kubernetes operations and platform engineering control plane</strong>
 </p>
 
-Axio unifies cloud management, infrastructure automation, governance, security, and AI operations into a single patform, enabling engineering teams to standardize, automate, and operate infrastructure at scale.
+Kaptan unifies Kubernetes day-two operations, fleet management, governance, security, GitOps, observability, workflow automation, and AI assistance into a single platform—through the web control plane and the Kaptan CLI—so engineering teams can operate clusters at scale without juggling disconnected tools.
 
 <div style="display:flex; gap:18px; flex-wrap:wrap; margin:20px 0;">
 
-<a href="/axio/organization/overview/"
+<a href="/kaptan/organization/overview/"
 class="btn btn-green">
 Get Started
 </a>
@@ -34,47 +34,50 @@ Join Our Discussions
 
 # The Challenge
 
-Modern engineering teams rely on a growing number of tools to manage infrastructure, Kubernetes, CI/CD pipelines, cloud resources, security, policies, and developer workflows.
+Platform and SRE teams rely on many tools for cluster inventory, YAML editing, GitOps, CI/CD, policy engines, cost views, incident response, and automation.
 
-As organizations scale, these tools often operate in isolation, creating fragmented workflows, inconsistent governance, and increased operational complexity.
+As fleets grow, those tools often stay siloed—fragmented workflows, uneven governance, and higher operational load.
 
 **Common challenges include:**
 
-- Multiple dashboards and disconnected workflows
-- Manual infrastructure provisioning and approvals
-- Inconsistent security and policy enforcement
-- Limited visibility across cloud environments
-- Repetitive operational tasks and slow incident response
-- Difficulty maintaining standardization across teams
+- Multiple consoles and disconnected Kubernetes workflows
+- Manual change management and weak approval paths
+- Inconsistent policy enforcement across clusters
+- Limited visibility across registered fleet environments
+- Repetitive troubleshooting and slow incident response
+- Difficulty standardizing platform patterns across teams
 
-Axio was built to solve these problems by providing a single intelligent platform that unifies infrastructure, automation, governance, security, and cloud operations.
+Kaptan addresses this with one control plane for interactive operations, governed automation, and a consistent CLI—without replacing the Kubernetes API.
 
+# What is Kaptan?
 
-# What is Axio?
+Kaptan is a **Kubernetes operations and platform engineering control plane** delivered as:
 
-Axio is an **Intelligent Platform Engineering Control Plane** that unifies people, processes, tools, and infrastructure into a single platform. 
+- **Web UI** — cluster explorer, applications, workflows, policy, monitoring, Operations Center, optimization, and AI
+- **Control plane API** — Go backend with PostgreSQL state and live Kubernetes integration
+- **Kaptan CLI** — **Community** (kubeconfig-only) or **Enterprise** (authenticated control-plane APIs)
 
-Instead of relying on multiple disconnected tools for provisioning, governance, automation, security, and cloud operations, Axio brings everything together into a single intelligent control plane.
+Instead of switching between kubectl wrappers, GitOps UIs, policy dashboards, and ad hoc scripts, teams use one product for day-two ops and—when using Enterprise—the same governance for fleet-wide commands.
 
-Whether you're deploying infrastructure, managing Kubernetes clusters, enforcing policies, or optimizing cloud resources, Axio provides a unified experience that helps teams deliver faster with greater confidence.
+Whether you are exploring resources, syncing applications, enforcing OPA/Gatekeeper/Kyverno policies, running workflows, or asking the AI assistant with redacted cluster context, Kaptan provides a unified experience.
 
-> **One Intelligent Control Plane. Everything Connected.**
-
----
-
-# Why Axio?
-
-With Axio, you can:
-
-- **Accelerate Delivery** – Speed up application delivery with intelligent automation and streamlined workflows.
-- **Simplify Operations** – Manage infrastructure and Kubernetes through a unified platform experience.
-- **Strengthen Governance** – Enforce security, compliance, and policy-driven operations by default.
-- **Enable AI-Powered Insights** – Leverage AI to optimize operations, monitoring, and decision-making.
-- **Boost Productivity** – Integrate seamlessly with existing DevOps tools while reducing operational costs. 
+> **One control plane. Kubernetes operations, platform engineering, and AI—connected.**
 
 ---
 
-# How Axio Fits in Your Workflow
+# Why Kaptan?
+
+With Kaptan, you can:
+
+- **Accelerate delivery** – Streamline application and platform workflows with GitOps, workflows, and consistent CLI output in CI.
+- **Simplify operations** – Browse, edit, scale, restart, log, and exec across clusters from the resource explorer and Operations Center.
+- **Strengthen governance** – Enforce Policy as Code, audit views, and governed operations channels (Enterprise).
+- **Enable AI-powered insights** – Use the AI assistant with live (redacted) cluster context; optional external LLM when configured.
+- **Boost productivity** – Use Community CLI on kubeconfig alone, or Enterprise for fleet, FinOps, intelligence, MCP, and agents.
+
+---
+
+# How Kaptan Fits in Your Workflow
 
 <div class="workflow-container">
 
@@ -87,7 +90,7 @@ With Axio, you can:
 <h3 class="workflow-title">Connect</h3>
 
 <p class="workflow-description">
-    Connect Git repositories, cloud providers, and identity systems.
+    Register clusters, connect Git repositories, and integrate identity for Enterprise organizations.
 </p>
 
 </div>
@@ -103,7 +106,7 @@ With Axio, you can:
 <h3 class="workflow-title">Build</h3>
 
 <p class="workflow-description">
-    Provision infrastructure using reusable templates, service catalogs, and automation.
+    Define Platform as Code, catalogs, and workflow automation for repeatable platform patterns.
 </p>
 
 </div>
@@ -119,7 +122,7 @@ With Axio, you can:
 <h3 class="workflow-title">Govern</h3>
 
 <p class="workflow-description">
-     Apply policies, RBAC, approvals, and compliance across your platform.
+    Apply OPA, Gatekeeper, and Kyverno policies, RBAC, approvals, and audit across your platform.
 </p>
 
 </div>
@@ -135,7 +138,7 @@ With Axio, you can:
 <h3 class="workflow-title">Deploy</h3>
 
 <p class="workflow-description">
-     Deploy infrastructure and applications through automated delivery pipelines.
+    Manage application lifecycles and GitOps sync from the UI and Enterprise CLI.
 </p>
 
 </div>
@@ -151,7 +154,7 @@ With Axio, you can:
 <h3 class="workflow-title">Operate</h3>
 
 <p class="workflow-description">
-     Monitor, optimize, troubleshoot, and scale with AI-powered insights.
+    Monitor, troubleshoot, optimize cost, and correlate incidents in Operations Center and with AI.
 </p>
 
 </div>
@@ -160,19 +163,19 @@ With Axio, you can:
 
 ---
 
-# Why organizations choose Axio
+# Why organizations choose Kaptan
 
-Modern engineering teams often struggle with:
+Modern platform teams often struggle with:
 
-- Too many cloud platforms
-- Multiple DevOps and security tools
-- Manual operational workflows
-- Inconsistent governance
-- Limited visibility across environments
+- Too many cluster and cloud touchpoints
+- Separate GitOps, policy, and observability tools
+- Manual break-glass and pipeline operations
+- Inconsistent governance across the fleet
+- Limited correlation during incidents
 
-Axio solves these challenges by providing one platform to standardize, automate, and govern your entire infrastructure lifecycle.
+Kaptan standardizes Kubernetes day-two operations behind one UX and one CLI, with Enterprise extending that model to multi-cluster fleet and control-plane APIs.
 
-# Who is Axio For?
+# Who is Kaptan For?
 
 <div class="provider-grid">
 
@@ -190,9 +193,9 @@ Axio solves these challenges by providing one platform to standardize, automate,
 
     <img src="{{ '/assets/icons/infinity.svg' | relative_url }}"
          class="provider-logo"
-         alt="Devops Engineers">
+         alt="DevOps Engineers">
 
-    <h3>Devops Engineers</h3>
+    <h3>DevOps Engineers</h3>
 
   </div>
 
@@ -243,18 +246,18 @@ Axio solves these challenges by providing one platform to standardize, automate,
 <div class="community-section">
 
 <h2 class="community-title">
-Join the Axio Community
+Join the Kaptan Community
 </h2>
 
 <p class="community-description">
-Connect with platform engineers, contribute to the project, share ideas,
-and stay up to date with the latest Axio releases and platform engineering
+Connect with platform engineers, contribute to kubernetes-ops, share ideas,
+and stay up to date with Kaptan CLI releases and Kubernetes operations
 best practices.
 </p>
 
 <div class="community-links">
 
-<a href="https://github.com/anantacloud">
+<a href="https://github.com/anantacloud/kubernetes-ops">
 <img src="{{ '/assets/icons/github.png' | relative_url }}">
 GitHub
 </a>

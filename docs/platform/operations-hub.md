@@ -431,7 +431,7 @@ href="{{ '/kaptan/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/platform/platform/fleet/' | relative_url }}">
+href="{{ '/kaptan/platform/fleet/kubernetes-fleet/' | relative_url }}">
 
 Fleet inventory →
 

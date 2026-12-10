@@ -4,7 +4,7 @@ title: Kubernetes Operations Hub
 parent: Platform
 grand_parent: Kaptan
 nav_order: 1
-permalink: /kaptan/platform/kubernetes-operations-hub/operations-hub/
+permalink: /kaptan/platform/overview/kubernetes-operations-hub/operations-hub/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">

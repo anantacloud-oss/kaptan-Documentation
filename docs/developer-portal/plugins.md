@@ -492,13 +492,9 @@ permalink: /kaptan/developer-portal/plugins/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/developer-portal/pipelines/' | relative_url }}">
-       ← Pipelines
+       href="{{ '/kaptan/developer-portal/gitops/' | relative_url }}">
+       ← GitOps
     </a>
 
-    <a class="nav-button next"
-       href="{{ '/kaptan/artificial-intelligence/aiops/' | relative_url }}">
-       AIOps →
-    </a>
 
 </nav>

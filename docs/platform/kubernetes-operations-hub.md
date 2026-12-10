@@ -4,7 +4,7 @@ title: Operations Hub
 parent: Platform
 nav_order: 2
 has_children: true
-permalink: /kaptan/platform/kubernetes-operations-hub/
+permalink: /kaptan/platform/overview/kubernetes-operations-hub/
 ---
 
 <script>

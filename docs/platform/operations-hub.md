@@ -8,7 +8,7 @@ permalink: /kaptan/platform/kubernetes-operations-hub/
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
 
-# <img src="{{ '/assets/icons/grid.svg' | relative_url }}" class="page-icon" alt="Operations Hub"> Kubernetes Operations Hub
+<img src="{{ '/assets/icons/grid.svg' | relative_url }}" class="page-icon" alt="Operations Hub"> Kubernetes Operations Hub
 
 Use the **Operations Hub** to get a unified view of your Kubernetes fleet—health, performance, security, and cost—scoped to your organization and optional cluster selection.
 

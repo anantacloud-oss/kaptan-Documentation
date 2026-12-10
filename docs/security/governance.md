@@ -6,7 +6,7 @@ title: Governance
 permalink: /kaptan/security/governance/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/security.css' | relative_url }}">
 
 # Governance
 

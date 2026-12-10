@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes Operations Hub
 parent: Platform
 grand_parent: Kaptan
-nav_order: 1
+nav_order: 2
 permalink: /kaptan/platform/kubernetes-operations-hub/
 ---
 

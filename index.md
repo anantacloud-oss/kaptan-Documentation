@@ -267,11 +267,6 @@ GitHub
 LinkedIn
 </a>
 
-<a href="https://medium.com/anantacloud">
-<img src="{{ '/assets/icons/blog.png' | relative_url }}">
-Blog
-</a>
-
 </div>
 
 </div>

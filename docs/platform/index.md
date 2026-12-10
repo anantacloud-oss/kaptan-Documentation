@@ -3,7 +3,7 @@ layout: default
 title: Platform
 nav_order: 2
 has_children: true
-permalink: /kaptan/platform/kubernetes-operations-hub/
+permalink: /kaptan/platform/
 ---
 
 <script>

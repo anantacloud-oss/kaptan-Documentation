@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Overview
-parent: Organization
+parent: Platform
 nav_order: 1
 description: Learn how Organization resources are structured in Axio.
-permalink: /axio/organization/overview/
+permalink: /kaptan/platform/overview/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/organization-overview.css' | relative_url }}">
 
-# Organization
+# Platform
 
 <div class="announcement-box">
 
@@ -20,17 +20,16 @@ permalink: /axio/organization/overview/
 
     <div class="announcement-content">
 
-        <h2>Manage all your organizational resources in one place.</h2>
+        <h2>Operate your Kubernetes fleet from one intelligent control plane.</h2>
 
         <p>
-            Create and manage
+            Use the <strong>Kubernetes Operations Hub</strong> for a unified view of fleet health,
+            performance, security, and cost—then manage
             <strong>Projects</strong>,
-            <strong>Workspaces</strong>, and
-            <strong>Environments</strong>
-            using either the
-            <strong>Axio UI</strong>
-            or
-            <strong>Platform as Code (Git-based)</strong>.
+            <strong>registered clusters</strong>, and
+            <strong>GitOps environments</strong>
+            from the <strong>Kaptan UI</strong>
+            or <strong>Platform as Code (Git-based)</strong>.
         </p>
 
     </div>
@@ -39,23 +38,22 @@ permalink: /axio/organization/overview/
 
 ---
 
-## What is an organization?
+## What is a Platform?
 
-An **organization** is the top-level tenant boundary in Axio. Everything you manage—projects, workspaces, environments, stacks, runners, policies, and users—belongs to a single organization.
+A **Platform** is the top-level tenant boundary in Kaptan. Everything you manage—fleet clusters, cluster groups, projects, GitOps environments, applications, workflows, policies, integrations, and users—belongs to a single organization.
 
 | Concept | Description |
 |---------|-------------|
-| **Organization** | Your tenant: billing, members, governance, and all platform resources |
-| **Organization ID** | An 8-character code shown on **Organization → Overview**. Use this at sign-in—not the organization display name or slug |
-| **Organization name** | Human-readable display name for the tenant |
-| **Members** | Users invited or provisioned with a role and optional scope |
-
+| **Organization** | Your tenant: members, RBAC, governance, fleet inventory, and platform configuration |
+| **Organization ID** | An 8-character code entered at **sign-in** (not the display name or slug). See <code>docs/organization-id.md</code> in the product repo |
+| **Organization name** | Human-readable display name for the tenant (shown in the shell and welcome flows) |
+| **Members** | Users invited or directory-synced with a platform role and optional team or scoped access |
 
 <div class="organization-context-notes">
 
-  <p>After sign-in, the organization context determines which resources, permissions, and settings apply to your session.</p>
+  <p>After sign-in, organization context scopes fleet inventory, permissions, and settings for your session. Switch organizations from the organization switcher when your user belongs to more than one tenant.</p>
 
-  <p>Every new organization is also provisioned with a system <strong>Default Project</strong>, <strong>Default Workspace</strong>, and <strong>Default Environment</strong> for bootstrap    and fallback assignment.</p>
+  <p>Each organization is bootstrapped with a system <strong>default</strong> <strong>Project</strong> and a system <strong>default</strong> <strong>GitOps environment</strong> for fallback assignment and onboarding.</p>
 
 </div>
 
@@ -66,7 +64,8 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
   <h2>Resource hierarchy</h2>
 
   <p class="section-description">
-    Organization resources form a nested hierarchy. Use this order when creating resources and assigning access.
+    Organization resources form a nested hierarchy centered on <strong>registered Kubernetes clusters</strong>.
+    Use this order when onboarding fleet capacity, assigning GitOps targets, and scoping access.
   </p>
 
   <div class="hierarchy-layout">
@@ -87,26 +86,27 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
         <div class="tree-level tree-workspace">
           <span class="tree-branch">└──</span>
           <span class="tree-icon">◈</span>
-          <strong>Workspace</strong>
+          <strong>Fleet cluster</strong>
+          <span class="tree-muted">(registered Kubernetes)</span>
         </div>
 
         <div class="tree-level tree-environment">
           <span class="tree-branch">└──</span>
           <span class="tree-icon">◎</span>
-          <strong>Environment</strong>
+          <strong>GitOps environment</strong>
+          <span class="tree-muted">(bound to one cluster)</span>
         </div>
 
         <div class="tree-level tree-stack">
           <span class="tree-branch">└──</span>
           <span class="tree-icon">▤</span>
-          <strong>Stack</strong>
-          <span class="tree-muted">(provisioned infrastructure)</span>
+          <strong>GitOps application</strong>
         </div>
 
         <div class="tree-level tree-workflow">
           <span class="tree-branch">└──</span>
           <span class="tree-icon">▷</span>
-          <strong>Workflow / Deployment</strong>
+          <strong>Workflow / deployment request</strong>
         </div>
       </div>
     </div>
@@ -124,32 +124,32 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
           <tr>
             <td><strong>Project</strong></td>
             <td>
-              Groups workspaces; project-level configuration,
-              lifecycle policy overrides, and access scope
+              Groups GitOps environments and ownership boundaries;
+              supports sensitive marking and access scoping
             </td>
           </tr>
 
           <tr>
-            <td><strong>Workspace</strong></td>
+            <td><strong>Fleet cluster</strong></td>
             <td>
-              Belongs to a project; contains environments;
-              links to IaC state and stack provisioning
+              A Kubernetes cluster registered to the org (agent online = connected);
+              source of truth for explorer, hub KPIs, and environment binding
             </td>
           </tr>
 
           <tr>
-            <td><strong>Environment</strong></td>
+            <td><strong>GitOps environment</strong></td>
             <td>
-              Deployment target where workflows run, deployments
-              are approved, and governance rules apply
+              Deployment target on a cluster: promotion order, approvals,
+              self-approval rules, and sync requests
             </td>
           </tr>
 
           <tr>
-            <td><strong>Stack</strong></td>
+            <td><strong>GitOps application</strong></td>
             <td>
-              Infrastructure defined in Git (Terraform, Pulumi, etc.)
-              deployed into an environment
+              Git-driven workload managed against an environment
+              (Developer Portal / Applications hub)
             </td>
           </tr>
         </tbody>
@@ -162,7 +162,7 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
     <span class="creation-order-icon">💡</span>
     <span>
       <strong>Recommended creation order:</strong>
-      Project → Workspace → Environment → Stack
+      Register cluster → Project → GitOps environment → GitOps application
     </span>
   </div>
 
@@ -175,26 +175,32 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
 
     <ol>
       <li>
+        <strong>Organization:</strong>
+        <code>anantacloud</code>
+        (sign-in with organization ID such as <code>WCAZ9CEP</code> on demo installs)
+      </li>
+
+      <li>
         <strong>Project:</strong>
         <code>payments-platform</code>
       </li>
 
       <li>
-        <strong>Workspace:</strong>
-        <code>payments-infra</code>
-        <span>(assigned to the project)</span>
+        <strong>Fleet cluster:</strong>
+        <code>kaptan-local</code>
+        (agent online; selected on the Operations Hub header)
       </li>
 
       <li>
-        <strong>Environment:</strong>
+        <strong>GitOps environment:</strong>
         <code>production</code>
-        <span>(owners assigned, self-approval disabled)</span>
+        on <code>kaptan-local</code>,
+        mapped to the project, with dual-control approval enabled
       </li>
 
       <li>
-        <strong>Stack:</strong>
-        Terraform stack deployed into
-        <code>production</code>
+        <strong>Application:</strong>
+        GitOps app synced into <code>production</code>
       </li>
     </ol>
 
@@ -204,10 +210,29 @@ An **organization** is the top-level tenant boundary in Axio. Everything you man
 
 ---
 
-## Organization Resources
+## Platform experience: Operations Hub
 
 <p class="section-description">
-An organization consists of the following core resources.
+<strong>Platform → Operations Hub</strong> (home) is the unified dashboard for the cluster selected in the header scope.
+When the cluster is <strong>connected</strong> and the agent is online, you see live counts and charts—not mocked data.
+</p>
+
+| Area | What you see (as in the hub) |
+|------|------------------------------|
+| **Scope** | Organization, provider, environment, and cluster selectors |
+| **Summary** | Cluster connection, namespaces, workloads, pods, nodes, security posture entry points |
+| **Operations** | Node health, CPU/memory/storage utilization, cost &amp; efficiency, workload mix, pod status, vulnerability overview |
+
+<p>
+Drill into <strong>Platform → Fleet</strong> for inventory, registration, connection tests, drift, reconciliation, and <strong>fleet groups</strong> for multi-cluster operations.
+</p>
+
+---
+
+## Organization resources
+
+<p class="section-description">
+An organization consists of the following core platform resources.
 </p>
 
 <div class="resource-grid">
@@ -226,28 +251,28 @@ An organization consists of the following core resources.
     </div>
 
     <p>
-        Group related workspaces and manage project-level configuration and access.
+        Group GitOps environments and organize access by team or product boundary.
     </p>
 
     <h4>Features</h4>
 
     <ul>
 
-        <li>Group related workspaces</li>
+        <li>Group environments and ownership</li>
 
         <li>Mark projects as sensitive</li>
 
-        <li>Archive projects when eligible</li>
+        <li>System default project for unassigned environments</li>
 
-        <li>Override organization environment lifecycle policies</li>
+        <li>Delete protection when environments are still mapped</li>
 
     </ul>
 
-    <p><strong>In the UI:</strong> Organization → <strong>Projects</strong></p>
+    <p><strong>In the UI:</strong> Administration → <strong>Projects</strong></p>
 
     <div class="card-footer">
 
-        <a href="{{ '/axio/organization/project/create-project-ui/' | relative_url }}">
+        <a href="{{ '/kaptan/organization/project/create-project-ui/' | relative_url }}">
 
             Explore Projects →
 
@@ -257,44 +282,44 @@ An organization consists of the following core resources.
 
 </div>
 
-<!-- ===================== WORKSPACE ====================== -->
+<!-- ===================== FLEET CLUSTER ====================== -->
 
 <div class="resource-card workspace">
 
     <div class="card-title">
 
-        <img class="workspace-icon" src="{{ '/assets/icons/boxes.svg' | relative_url }}"
-             alt="Workspaces">
+        <img class="workspace-icon" src="{{ '/assets/icons/layers.svg' | relative_url }}"
+             alt="Fleet clusters">
 
-        <h3>Workspaces</h3>
+        <h3>Fleet clusters</h3>
 
     </div>
 
     <p>
-        Workspaces belong to projects and contain environments for applications, services, and infrastructure.
+        Registered Kubernetes clusters authorized for your organization—the anchor for explorer data and Operations Hub KPIs.
     </p>
 
     <h4>Features</h4>
 
     <ul>
 
-        <li>Contain environments</li>
+        <li>Cluster registration (cloud integration, kubeconfig, or agent)</li>
 
-        <li>Assign or unassign from projects</li>
+        <li>Connection health and agent status</li>
 
-        <li>Mark workspaces as sensitive</li>
+        <li>Organize clusters into fleet groups for bulk operations</li>
 
-        <li>Archive workspaces when eligible</li>
+        <li>Federated access profiles (Enterprise) per team or role</li>
 
     </ul>
 
-    <p><strong>In the UI:</strong> Organization → <strong>Workspaces</strong></p>
+    <p><strong>In the UI:</strong> Platform → <strong>Fleet</strong></p>
 
     <div class="card-footer">
 
-        <a href="{{ '/axio/organization/workspace/create-workspace-ui/' | relative_url }}">
+        <a href="{{ '/kaptan/platform/fleet/register-cluster-ui/' | relative_url }}">
 
-            Explore Workspaces →
+            Explore Fleet →
 
         </a>
 
@@ -302,42 +327,42 @@ An organization consists of the following core resources.
 
 </div>
 
-<!-- ===================== ENVIRONMENT ====================== -->
+<!-- ===================== GITOPS ENVIRONMENT ====================== -->
 
 <div class="resource-card environment">
 
     <div class="card-title">
 
         <img class="environment-icon" src="{{ '/assets/icons/globe.svg' | relative_url }}"
-             alt="Environments">
+             alt="GitOps environments">
 
-        <h3>Environments</h3>
+        <h3>GitOps environments</h3>
 
     </div>
 
     <p>
-        Environments are deployment targets where workflows run and deployments are approved.
+        Per-cluster deployment targets where sync requests run and approvals apply.
     </p>
 
     <h4>Features</h4>
 
     <ul>
 
-        <li>Assign users or groups as owners</li>
+        <li>Bind each environment to one fleet cluster</li>
 
-        <li>Run workflows and approve deployments</li>
+        <li>Assign to a project; set promotion order</li>
 
-        <li>Configure self-approval behavior</li>
+        <li>Require approvals and block self-approval</li>
 
-        <li>Set TTL, destroy protection, and lifecycle rules</li>
+        <li>Mark environments as sensitive</li>
 
     </ul>
 
-    <p><strong>In the UI:</strong> Organization → <strong>Environments</strong></p>
+    <p><strong>In the UI:</strong> Fleet cluster detail → <strong>Environments</strong> (not the deprecated global environments route)</p>
 
     <div class="card-footer">
 
-        <a href="{{ '/axio/organization/environment/create-environment-ui/' | relative_url }}">
+        <a href="{{ '/kaptan/organization/environment/create-environment-ui/' | relative_url }}">
 
             Explore Environments →
 
@@ -367,16 +392,16 @@ An organization consists of the following core resources.
     </div>
 
     <p>
-        Projects, workspaces, and environments can be marked <strong>Sensitive</strong> for production-critical or compliance-bound resources.
+        Projects and GitOps environments can be marked <strong>Sensitive</strong> for production-critical or compliance-bound resources.
     </p>
 
     <ul>
 
-        <li>Sensitive resources cannot be deleted</li>
+        <li>Sensitive flags are visible in administration and GitOps settings</li>
 
-        <li>Sensitive resources cannot be archived</li>
+        <li>Use with approval and self-approval policies for production clusters</li>
 
-        <li>Destroy deployments for stacks linked to sensitive environments are blocked</li>
+        <li>System default project and environment cannot be casually removed</li>
 
     </ul>
 
@@ -387,25 +412,23 @@ An organization consists of the following core resources.
     <div class="card-title">
 
         <img class="workspace-icon" src="{{ '/assets/icons/boxes.svg' | relative_url }}"
-             alt="Archive">
+             alt="Delete">
 
-        <h3>Archiving resources</h3>
+        <h3>Deleting resources</h3>
 
     </div>
 
     <p>
-        Archive projects, workspaces, or environments when they are no longer active. Archiving is a reversible soft deactivation.
+        Remove projects, environments, or cluster registrations when they are no longer needed. Deletion is permanent.
     </p>
 
     <ul>
 
-        <li>Archived resources are retained for reference and can be unarchived</li>
+        <li>Projects cannot be deleted while GitOps environments are still mapped to them</li>
 
-        <li>Sensitive resources cannot be archived</li>
+        <li>Unregister clusters from Fleet when decommissioning capacity</li>
 
-        <li>System and Git-managed resources have limited archive/delete options in the UI</li>
-
-        <li><strong>Delete</strong> is permanent: projects must have no workspaces; workspaces must have no environments</li>
+        <li>Disconnected clusters show empty or unavailable states on the Operations Hub—never fabricated metrics</li>
 
     </ul>
 
@@ -423,16 +446,16 @@ An organization consists of the following core resources.
     </div>
 
     <p>
-        Each environment controls whether the user who triggered a workflow may also approve it.
+        Each GitOps environment controls whether the user who requested a sync may also approve it.
     </p>
 
     <ul>
 
-        <li><strong>Self-approval allowed</strong> — the initiator may approve when they are an owner</li>
+        <li><strong>Self-approval allowed</strong> — initiator may approve when policy permits</li>
 
-        <li><strong>Skip self-approval</strong> — the initiator cannot approve; another owner must approve</li>
+        <li><strong>Block self-approval</strong> — dual control; another approver is required</li>
 
-        <li>Production environments typically disable self-approval</li>
+        <li>Production environments typically block self-approval</li>
 
     </ul>
 
@@ -447,10 +470,10 @@ An organization consists of the following core resources.
   <h2>Access, roles, and permissions</h2>
 
   <p class="access-intro">
-    Who can create and manage organization resources depends on
-    <strong>organization membership role</strong> and optional
-    <strong>scoped assignments</strong> via
-    <strong>Administration → Roles &amp; Access</strong>.
+    Who can administer organization resources depends on
+    <strong>organization membership role</strong> (owner, admin, member, viewer)
+    and fine-grained permissions managed under
+    <strong>Administration → Users and Teams</strong> and access roles.
   </p>
 
   <div class="access-table-wrapper">
@@ -458,8 +481,8 @@ An organization consists of the following core resources.
       <thead>
         <tr>
           <th>Role</th>
-          <th>Create projects / workspaces</th>
-          <th>Delete projects</th>
+          <th>Manage fleet &amp; explorer writes</th>
+          <th>Manage projects / GitOps envs</th>
           <th>Manage org settings &amp; members</th>
         </tr>
       </thead>
@@ -476,19 +499,19 @@ An organization consists of the following core resources.
           <td><strong>Admin</strong></td>
           <td>Yes</td>
           <td>Yes</td>
-          <td>Limited</td>
+          <td>Limited (no billing platform scope)</td>
         </tr>
 
         <tr>
           <td><strong>Member</strong></td>
           <td>Yes*</td>
-          <td>No</td>
+          <td>No†</td>
           <td>No</td>
         </tr>
 
         <tr>
           <td><strong>Viewer</strong></td>
-          <td>No</td>
+          <td>Read-only</td>
           <td>No</td>
           <td>No</td>
         </tr>
@@ -504,52 +527,50 @@ An organization consists of the following core resources.
   </div>
 
   <p class="access-footnote">
-    *Members with <strong>project-, workspace-, or environment-scoped</strong>
-    access only cannot create new projects.
+    *Members may run permitted Kubernetes and workflow actions; cluster-scoped mutations require appropriate <code>kube:*</code> permissions.
+  </p>
+
+  <p class="access-footnote">
+    †Project and environment administration in the UI is limited to <strong>admin</strong> and <strong>owner</strong> roles.
   </p>
 
   <p class="access-scope-note">
-    Scoped assignments can apply at organization, business unit, project,
-    workspace, or environment level.
+    Teams, custom roles, and federated cluster access profiles can further restrict which clusters and namespaces a user may touch.
   </p>
 
 </section>
 
-
 <section class="organization-settings-section">
 
-  <h2>Organization settings and business units</h2>
+  <h2>Organization settings and teams</h2>
 
   <div class="organization-subsection">
 
     <h3>Organization settings</h3>
 
     <p>
-      <strong>Organization → Settings</strong> covers tenant-wide governance,
-      including environment lifecycle policies (default TTL, max TTL,
-      active environment limits), MFA, and other organization-level
-      configuration. Project detail pages can override lifecycle defaults
-      when permitted.
+      <strong>Administration → Settings</strong> covers tenant-wide configuration:
+      authentication providers, directory sync (SCIM), integrations, secrets vault,
+      notifications, and billing where enabled. Environment approval rules are configured
+      per GitOps environment on the bound cluster.
     </p>
 
   </div>
 
-
   <div class="organization-subsection">
 
-    <h3>Business units (enterprise)</h3>
+    <h3>Teams and directory sync (enterprise)</h3>
 
     <p>
-      <strong>Organization → Business Units</strong> provides hierarchy and
-      delegated administration for multi-team tenants. Business units
-      complement Project → Workspace → Environment for
-      <strong>access and delegation</strong>—they do not replace that
-      resource hierarchy.
+      <strong>Administration → Users and Teams</strong> maps members to teams for RBAC and,
+      when federated access is enabled, links IdP groups to cluster access profiles
+      (for example, distinct EKS IAM roles per persona).
     </p>
 
     <p>
-      When a workspace is unassigned from a project, it moves to the system
-      <strong>Default Project</strong> along with its environments.
+      Fleet <strong>cluster groups</strong> complement projects for operations—they filter
+      bulk fleet commands and intelligence views; they do not replace the
+      Project → cluster → GitOps environment hierarchy.
     </p>
 
   </div>
@@ -558,11 +579,11 @@ An organization consists of the following core resources.
 
 ---
 
-## Ways to Create Resources
+## Ways to create resources
 
 <p class="section-description">
 
-Choose the workflow that best matches your team's development process.
+Choose the workflow that best matches your team's process.
 
 </p>
 
@@ -582,33 +603,35 @@ Choose the workflow that best matches your team's development process.
     </div>
 
     <p>
-        Create and manage Projects, Workspaces, and Environments directly from the Axio web interface.
+        Register clusters, open the Operations Hub, and create projects and GitOps environments from the Kaptan web interface.
     </p>
 
-    <p><strong>Best for:</strong> quick setup, exploration, and one-off changes without a Git workflow.</p>
+    <p><strong>Best for:</strong> onboarding, exploration, and day-two operations with live cluster context.</p>
 
     <ul>
 
-        <li>Create Projects, Workspaces, and Environments</li>
+        <li>Register a fleet cluster and confirm agent connectivity</li>
 
-        <li>Manage resource hierarchy and assignments</li>
+        <li>Select organization, provider, environment, and cluster on the Operations Hub</li>
 
-        <li>Configure owners, sensitivity, archiving, and lifecycle options</li>
+        <li>Create a <strong>Project</strong> under Administration → Projects</li>
+
+        <li>Create a <strong>GitOps environment</strong> on the cluster and assign owners and approval rules</li>
 
     </ul>
 
     <p><strong>Getting started:</strong></p>
 
     <ol>
-        <li>Sign in with your <strong>Organization ID</strong> and credentials</li>
-        <li>Create a <strong>Project</strong> under Organization → Projects</li>
-        <li>Create a <strong>Workspace</strong> and assign it to the project</li>
-        <li>Create an <strong>Environment</strong>, assign owners, and set self-approval</li>
+        <li>Sign in with your <strong>Organization ID</strong> and credentials or SSO</li>
+        <li>Register a cluster under Platform → Fleet (or Administration → Integrations → Cluster registration)</li>
+        <li>Confirm <strong>Connected · agent online</strong> on the Operations Hub</li>
+        <li>Create project and GitOps environment records for your delivery paths</li>
     </ol>
 
     <div class="card-footer">
 
-        <a href="{{ '/axio/organization/project/create-project-ui/' | relative_url }}">
+        <a href="{{ '/kaptan/organization/project/create-project-ui/' | relative_url }}">
 
             Create Project using UI →
 
@@ -627,30 +650,31 @@ Choose the workflow that best matches your team's development process.
         <img class="git-icon" src="{{ '/assets/icons/git-branch.svg' | relative_url }}"
              alt="Git">
 
-        <h3 class="git-title">Platform as Code (Git-Based)</h3>
+        <h3 class="git-title">Platform as Code (Git-based)</h3>
 
     </div>
 
     <p>
-       Define Projects, Workspaces, and Environments using YAML or JSON files stored in Git. Git is the source of truth; Axio reconciles desired state with the live platform.
+       Define platform objects and automation in Git. Use PaC and GitOps flows so desired state is reviewed in pull requests and applied through the control plane.
     </p>
 
-    <p><strong>Best for:</strong> GitOps, pull-request review, audit trails, and CI/CD-driven provisioning.</p>
+    <p><strong>Best for:</strong> GitOps, audit trails, CI/CD-driven platform changes, and Enterprise CLI workflows (<code>kaptan pac</code>, <code>kaptan app</code>).</p>
 
     <ul>
 
-        <li>Define organization resources as code</li>
+        <li>Manage GitOps applications and platform definitions as code</li>
 
-        <li>Track changes with Git</li>
+        <li>Run plan/apply with approval gates on mutations</li>
 
-        <li>Automate resource configuration</li>
+        <li>Automate fleet and intelligence commands from CI with Enterprise CLI tokens</li>
 
-        <li>Manage resources consistently at scale</li>
+        <li>Keep UI and CLI scoped to the same organization ID</li>
 
     </ul>
 
     <p>
-        <strong>Important:</strong> Platform as Code manages the <strong>Axio platform</strong> (projects, environments, policies, runners, etc.). It is <strong>not</strong> the same as <code>axio.yaml</code> stack blueprint files in IaC repositories, which describe stack provisioning.
+        <strong>Important:</strong> Platform as Code and GitOps manage the <strong>Kaptan platform and workloads on clusters</strong>.
+        It is <strong>not</strong> a substitute for raw cluster bootstrap—you still register clusters and connect agents for live Operations Hub data.
     </p>
 
     <p><strong>Example manifest:</strong></p>
@@ -662,21 +686,23 @@ Choose the workflow that best matches your team's development process.
     <strong>Example</strong>
   </div>
 
-  <pre class="yaml-code"><code><span class="yaml-key">apiVersion:</span> <span class="yaml-value">platform.axio.io/v1</span>
-<span class="yaml-key">kind:</span> <span class="yaml-value">Project</span>
+  <pre class="yaml-code"><code><span class="yaml-key">apiVersion:</span> <span class="yaml-value">kaptan.io/v1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-value">CLIWorkflow</span>
 <span class="yaml-key">metadata:</span>
-  <span class="yaml-key">name:</span> <span class="yaml-value">payments-platform</span>
+  <span class="yaml-key">name:</span> <span class="yaml-value">fleet-preflight</span>
 <span class="yaml-key">spec:</span>
-  <span class="yaml-key">displayName:</span> <span class="yaml-value">Payments Platform</span>
-  <span class="yaml-key">description:</span> <span class="yaml-value">Core payments infrastructure</span></code></pre>
+  <span class="yaml-key">stopOnFailure:</span> <span class="yaml-value">true</span>
+  <span class="yaml-key">steps:</span>
+    - <span class="yaml-key">name:</span> <span class="yaml-value">fleet-health</span>
+      <span class="yaml-key">command:</span> [<span class="yaml-value">fleet</span>, <span class="yaml-value">health</span>]</code></pre>
 
 </div>
 
-    <p><strong>Workflow:</strong> validate → plan → apply / reconcile → monitor drift</p>
+    <p><strong>Workflow:</strong> author in Git → review → apply via control plane or Enterprise CLI → monitor on Operations Hub and Fleet</p>
 
     <div class="card-footer">
 
-        <a href="{{ '/axio/organization/project/create-project-platform-as-code/' | relative_url }}">
+        <a href="{{ '/kaptan/organization/project/create-project-platform-as-code/' | relative_url }}">
 
             Create Project using Platform as Code →
 
@@ -688,20 +714,19 @@ Choose the workflow that best matches your team's development process.
 
 </div>
 
-
 <div class="page-navigation">
 
 <a
 class="nav-button previous"
-href="{{ '/axio/' | relative_url }}">
+href="{{ '/kaptan/' | relative_url }}">
 
-← Welcome to Axio
+← Welcome to Kaptan
 
 </a>
 
 <a
 class="nav-button next"
-href="{{ '/axio/organization/project/create-project-ui/' | relative_url }}">
+href="{{ '/kaptan/organization/project/create-project-ui/' | relative_url }}">
 
 Create Project using UI →
 

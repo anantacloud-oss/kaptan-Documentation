@@ -1543,3 +1543,48 @@ p {
     border-radius: 6px;
     white-space: nowrap;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Fix Governance info callout paragraph wrapping */
+
+.operations-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.operations-callout > div:last-child {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.operations-callout > div:last-child > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.operations-callout p {
+  display: block;
+  width: 100%;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.operations-callout p strong {
+  display: inline !important;
+  white-space: normal;
+}

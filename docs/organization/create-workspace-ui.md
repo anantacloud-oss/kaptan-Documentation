@@ -1,24 +1,23 @@
 ---
 layout: default
-title: Create Workspace from UI
-parent: Workspaces
-grand_parent: Organization
-nav_order: 1
-permalink: /axio/organization/workspace/create-workspace-ui/
+title: Fleet from UI
+parent: Platform
+grand_parent: Kaptan
+nav_order: 2
+permalink: /kaptan/platform/fleet/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">
 
-
 <h1>
-    <img src="{{ '/assets/icons/blocks.svg' | relative_url }}"
+    <img src="{{ '/assets/icons/layers.svg' | relative_url }}"
          class="page-icon"
-         alt="Workspace">
-    Create a Workspace from UI
+         alt="Fleet">
+    Fleet from the UI
 </h1>
 
 <p class="page-description">
-   Create a Workspace using the Axio web interface. A Workspace belongs to a Project and contains Environments.
+    Use <strong>Platform → Fleet</strong> to manage your Kubernetes fleet—inventory, health, drift, and reconciliation—and <strong>register clusters</strong> so the Operations Hub and Explorer receive live data.
 </p>
 
 <div class="prerequisite-box">
@@ -33,23 +32,23 @@ permalink: /axio/organization/workspace/create-workspace-ui/
     </div>
 
     <p>
-        Ensure that you have permission to create Workspaces and that at least one <strong>Project</strong> already exists. If no projects exist, create one first under <strong>Organization → Projects</strong>.
+        Sign in with your <strong>Organization ID</strong> and ensure you can reach the control plane API. To <strong>register</strong> or <strong>unregister</strong> clusters, you need an <strong>Owner</strong> or <strong>Admin</strong> role (and permissions such as <code>clusters:write</code>).
     </p>
 
-    <p><strong>Who can create workspaces:</strong></p>
+    <p><strong>Who can manage fleet registration:</strong></p>
 
     <ul>
-        <li><strong>Owner</strong> and <strong>Admin</strong> — can create workspaces in projects they can manage.</li>
-        <li><strong>Member</strong> — can create workspaces when granted <code>workspace:manage</code> and access to the target project. Members who are <strong>Viewers on a specific project</strong> cannot create workspaces in that project.</li>
-        <li><strong>Viewer</strong> and <strong>Unassigned</strong> — cannot create workspaces.</li>
+        <li><strong>Owner</strong> and <strong>Admin</strong> — see <strong>Platform → Fleet</strong>, use <strong>Register cluster</strong>, run connection refresh, and unregister clusters.</li>
+        <li><strong>Member</strong> and <strong>Viewer</strong> — the Fleet nav entry is admin-oriented; you may not see registration actions. Use <strong>Operations Hub</strong> and Explorer when RBAC allows <code>clusters:read</code> / <code>kube:read</code>.</li>
+        <li><strong>Unassigned</strong> — no fleet or cluster access until given a role.</li>
     </ul>
 
     <p>
-        Users with <strong>workspace- or environment-scoped</strong> access can view parent projects but cannot create additional workspaces outside their assignment.
+        For EKS/GKE/AKS registration, connect the relevant cloud integration or vault secrets first under <strong>Administration → Integrations</strong> when your provider requires it.
     </p>
 
     <p>
-        If you lack permission, the <strong>Create Workspace</strong> button is disabled and a tooltip explains why. Contact an organization Owner or Admin via <strong>Administration → Roles & Access</strong>.
+        Non-admin users see an informational banner on the Fleet page: cluster registration requires an administrator.
     </p>
 
 </div>
@@ -68,10 +67,10 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Sign in to Axio</h3>
+                <h3>Sign in to Kaptan</h3>
 
                 <p>
-                    Sign in using your email and password, plus your <strong>Organization ID</strong> — an 8-character code shown on <strong>Organization → Overview</strong>. Use the Organization ID at sign-in, not the organization display name or slug.
+                    Sign in with your <strong>Organization ID</strong> (8-character code at login), then password or SSO. Fleet inventory is scoped to that tenant only.
                 </p>
 
             </div>
@@ -84,14 +83,14 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Go to Workspaces</h3>
+                <h3>Open Fleet</h3>
 
                 <p>Navigate to:</p>
 
-                <p><strong>Organization → Workspaces</strong></p>
+                <p><strong>Platform → Fleet</strong> (<code>/clusters</code>)</p>
 
                 <p>
-                    You can also open a project detail page and create a workspace directly within that project. From the Projects list, use a project filter link to show only workspaces for one project.
+                    The page title is <strong>Fleet</strong> with the subtitle: <em>Manage your Kubernetes fleet — clusters, health, drift detection, and reconciliation from one control plane.</em>
                 </p>
 
             </div>
@@ -104,10 +103,22 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Click Create Workspace</h3>
+                <h3>Review fleet KPIs and health</h3>
 
                 <p>
-                    Click <strong>Create Workspace</strong> on the toolbar, or <strong>Create Your First Workspace</strong> when the list is empty.
+                    On the Fleet dashboard, review the KPI row (live when clusters exist):
+                </p>
+
+                <ul>
+                    <li><strong>Total Clusters</strong> — inventory count and how many are connected.</li>
+                    <li><strong>Connected</strong> / <strong>Disconnected</strong> — connectivity share; disconnected clusters link to <strong>Needs attention</strong>.</li>
+                    <li><strong>Fleet Groups</strong> — configured cluster groups (see advanced section).</li>
+                    <li><strong>Active Deployments</strong> — activity in the selected time range.</li>
+                    <li><strong>Fleet Health</strong> — aggregate health percentage.</li>
+                </ul>
+
+                <p>
+                    Use the toolbar <strong>time range</strong> (1h–30d) and <strong>Refresh</strong> to reload fleet dashboard APIs.
                 </p>
 
             </div>
@@ -120,18 +131,17 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Fill in Workspace Details</h3>
+                <h3>Start cluster registration</h3>
 
-                <p>Provide the following in the Create Workspace dialog:</p>
+                <p>
+                    Click <strong>Register cluster</strong> (toolbar or Operations Hub <strong>+ Add cluster</strong>). You are taken to:
+                </p>
 
-                <ul>
-                    <li><strong>Project</strong> (required) — The project this workspace belongs to.</li>
-                    <li><strong>Name</strong> (required) — Unique within the selected project. Axio auto-generates an internal slug from the name. Names are compared case-insensitively within the project.</li>
-                    <li><strong>Description</strong> (optional) — A short summary of the workspace purpose.</li>
-                 
-                </ul>
+                <p><strong>Administration → Integrations → Cluster registration</strong> (<code>/administration/integrations/cluster-registration</code>)</p>
 
-                <p><strong>Note:</strong> The UI uses a single <strong>Name</strong> field (there is no separate display name).</p>
+                <p>
+                    Choose a provider hub: <strong>Amazon EKS</strong>, <strong>Google GKE</strong>, <strong>Azure AKS</strong>, or <strong>Custom</strong> (kubeconfig, bearer token, or cluster agent).
+                </p>
 
             </div>
 
@@ -143,14 +153,19 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Review and Confirm</h3>
+                <h3>Fill in cluster details</h3>
+
+                <p>In the registration form, provide:</p>
+
+                <ul>
+                    <li><strong>Cluster name</strong> (required) — unique in the organization; validated and normalized by the UI.</li>
+                    <li><strong>Provider / flavor</strong> — EKS, GKE, AKS, or custom paths.</li>
+                    <li><strong>Authentication</strong> — IAM role, kubeconfig from Platform Vault, cloud connection, and/or <strong>cluster agent</strong> as offered for that provider.</li>
+                    <li><strong>Metadata</strong> (optional) — tier, category, team, cost center, compliance labels, fleet group, default namespaces.</li>
+                </ul>
 
                 <p>
-                    Review the entered information and click <strong>Create</strong>. Click <strong>Cancel</strong> or the back arrow to close the dialog without saving.
-                </p>
-
-                <p>
-                    While the workspace is being created, the button shows <strong>Saving…</strong>. If the name already exists in the project or validation fails, an error message appears in the dialog.
+                    Click <strong>Register cluster</strong>. While submitting, the button shows <strong>Registering…</strong>. Validation errors appear inline in the form.
                 </p>
 
             </div>
@@ -163,14 +178,14 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="step-content">
 
-                <h3>Workspace Created</h3>
+                <h3>Complete agent install and connection test</h3>
 
                 <p>
-                    On success, the dialog closes and the workspace appears under the selected project on <strong>Organization → Workspaces</strong>. You are automatically granted access to the workspace you created.
+                    For <strong>cluster agent</strong> mode, install the agent using the token and manifests shown after registration (<strong>Cluster agents</strong> table on Fleet). Run a <strong>connection test</strong> from cluster actions until status is <strong>connected</strong>.
                 </p>
 
                 <p>
-                    The workspace is now ready for creating <strong>Environments</strong>.
+                    On success, the cluster appears in Fleet inventory and can be selected on the <strong>Operations Hub</strong> header (<strong>Connected · agent online</strong>). Disconnected clusters cannot be used for single-cluster hub scope.
                 </p>
 
             </div>
@@ -185,51 +200,60 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
             <div class="form-header">
 
-                <h2>Create Workspace</h2>
+                <h2>Register cluster</h2>
 
             </div>
 
             <label>
 
-                Project *
+                Provider
 
                 <select>
-
-                    <option>Select Project</option>
-
-                    <option>Ecommerce</option>
-
-                    <option>Payments</option>
-
+                    <option>Amazon EKS</option>
+                    <option>Google GKE</option>
+                    <option>Azure AKS</option>
+                    <option>Custom</option>
                 </select>
 
             </label>
 
             <label>
 
-                Name *
+                Cluster name *
 
                 <input
                     type="text"
-                    placeholder="e.g. development">
+                    placeholder="e.g. kaptan-local">
 
             </label>
 
             <label>
 
-                Description
+                Authentication
 
-                <textarea
-                    rows="4"
-                    placeholder="Enter description (optional)"></textarea>
+                <select>
+                    <option>Cluster agent</option>
+                    <option>IAM role (EKS)</option>
+                    <option>Kubeconfig (vault)</option>
+                </select>
 
             </label>
 
-                        <div class="form-actions">
+            <label>
+
+                Fleet group
+
+                <select>
+                    <option>Optional — select group</option>
+                </select>
+
+            </label>
+
+            <div class="form-actions">
 
                 <button class="cancel-btn">Cancel</button>
 
-                <button class="create-btn">Create</button>
+                <button class="create-btn">Register cluster</button>
 
             </div>
 
@@ -245,74 +269,76 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 
 | Field | Required | Rules |
 |-------|:--------:|-------|
-| **Project** | Yes | Must select an existing project. Creation is blocked if you lack manage access on that project. |
-| **Name** | Yes | Must not be empty. Must be unique within the project (case-insensitive). A URL-safe slug is generated automatically. |
-| **Description** | No | Free text shown on the Workspaces list and workspace detail page. |
-| **Sensitive** | No | Defaults to off. When enabled, restricts delete, archive, and destroy operations — see below. |
+| **Cluster name** | Yes | Unique per organization; normalized; shown in Fleet and Operations Hub scope selector. |
+| **Provider (EKS / GKE / AKS / Custom)** | Yes | Determines auth fields and integration prerequisites. |
+| **Cloud connection** | Conditional | Required for discovered EKS/GKE/AKS flows when using cloud-linked registration. |
+| **Auth mode** | Yes | IAM role, kubeconfig secret, bearer token, or cluster agent—per provider support. |
+| **Tier / category** | No | Metadata for FinOps and filtering (e.g. production vs non-production). |
+| **Fleet group** | No | Associates the cluster with a fleet group for bulk operations and CLI <code>--group</code>. |
+| **Default namespaces** | No | Comma-separated list stored as registration metadata. |
 
 <hr>
 
 <h2>What Happens Next?</h2>
 
-<p>After creating the Workspace:</p>
+<p>After a cluster is connected:</p>
 
 <ul>
-    <li>The Workspace becomes available under the selected Project on <strong>Organization → Workspaces</strong>.</li>
-    <li>You can create one or more <strong>Environments</strong> within the Workspace.</li>
-    <li>You can mark the Workspace as <strong>Sensitive</strong> during creation or when editing it later.</li>
-    <li>You can <strong>archive</strong> the Workspace when it is no longer required (see below).</li>
-    <li>You can <strong>reassign</strong> the Workspace to another project when editing it, or <strong>unassign</strong> it to move it to the system Default Project (edit flow only).</li>
+    <li>It appears on <strong>Platform → Fleet</strong> and in the Operations Hub <strong>Cluster inventory</strong> table.</li>
+    <li>Select it on <strong>Platform → Operations Hub</strong> for per-cluster KPIs, node health, and utilization.</li>
+    <li>Open the cluster detail page to define <strong>GitOps environments</strong>, run drift/reconciliation, and use Explorer.</li>
+    <li>Expand <strong>Cluster inventory &amp; advanced fleet operations</strong> on Fleet for groups, bulk operations, audit trail, and agent install status.</li>
+    <li>Use Enterprise CLI commands such as <code>kaptan fleet list</code>, <code>kaptan fleet health</code>, and <code>kaptan fleet groups list</code> against the same inventory.</li>
 </ul>
 
 <div class="resource-grid-info">
 
-<div class="resource-card workspace" id="sensitive-workspaces">
+<div class="resource-card workspace" id="disconnected-fleet">
 
     <div class="card-title">
 
-        <img class="workspace-icon" src="{{ '/assets/icons/boxes.svg' | relative_url }}"
-             alt="Sensitive">
+        <img class="workspace-icon" src="{{ '/assets/icons/layers.svg' | relative_url }}"
+             alt="Disconnected">
 
-        <h3>Sensitive workspaces</h3>
+        <h3>Disconnected clusters</h3>
 
     </div>
 
     <p>
-        A Workspace can be marked as <strong>Sensitive</strong> when creating it or when editing it later.
+        Clusters may show <code>disconnected</code>, <code>pending</code>, or similar until the agent or API credentials work.
     </p>
 
     <ul>
-        <li>Sensitive workspaces cannot be deleted</li>
-        <li>Sensitive workspaces cannot be archived</li>
-        <li>Destroy deployments for linked stacks are blocked</li>
+        <li>Fleet <strong>Needs Attention</strong> lists actionable connectivity issues</li>
+        <li>Use <strong>Refresh fleet</strong> / connection refresh on the Fleet page</li>
+        <li>Operations Hub does not invent metrics for offline clusters</li>
     </ul>
 
 </div>
 
-<div class="resource-card-workspace project">
+<div class="resource-card-workspace project" id="unregister-cluster">
 
     <div class="card-title">
 
         <img class="project-icon" src="{{ '/assets/icons/folder.svg' | relative_url }}"
-             alt="Archive">
+             alt="Unregister">
 
-        <h3>Archive a workspace</h3>
+        <h3>Unregister a cluster</h3>
 
     </div>
 
     <p>
-        Archive a workspace when it is no longer actively required. Archiving is a reversible soft deactivation.
+        Removing a cluster from Fleet is permanent for that registration record.
     </p>
 
     <ul>
-        <li>Archived workspaces are retained for reference and can be <strong>unarchived</strong></li>
-        <li>Sensitive workspaces cannot be archived</li>
-        <li><strong>System</strong> and <strong>Git-managed</strong> workspaces cannot be archived from the UI</li>
-        <li><strong>Delete</strong> is permanent and requires the workspace to contain <strong>no environments</strong></li>
+        <li>Confirm <strong>Unregister cluster</strong> from cluster inventory (admin)</li>
+        <li>GitOps environments and bindings that reference the cluster may fail until re-registered</li>
+        <li>Prefer fixing connectivity before unregistering production clusters</li>
     </ul>
 
     <p>
-        <strong>How to archive:</strong> On <strong>Organization → Workspaces</strong>, open the row actions menu and choose <strong>Archive</strong>.
+        <strong>Who can unregister:</strong> Organization <strong>Owner</strong> or <strong>Admin</strong>.
     </p>
 
 </div>
@@ -326,16 +352,16 @@ permalink: /axio/organization/workspace/create-workspace-ui/
         <img src="{{ '/assets/icons/lightbulb.svg' | relative_url }}"
              alt="Tip">
 
-        <h3>Unassigning a workspace from a project</h3>
+        <h3>Fleet groups and Operations Hub</h3>
 
     </div>
 
     <p>
-        When <strong>editing</strong> a workspace, you can click <strong>Unassign from project</strong> to move the workspace (and its environments) to the system <strong>Default Project</strong>.
+        <strong>Fleet groups</strong> organize clusters for bulk fleet operations and intelligence filters. They complement—not replace—<strong>Projects</strong> and per-cluster <strong>GitOps environments</strong>.
     </p>
 
     <p>
-        System workspaces, Git-managed workspaces, and workspaces already on the Default Project cannot be unassigned.
+        After registration, pick the cluster in the Operations Hub header to mirror the same scope as Fleet health panels (organization, provider, environment, cluster).
     </p>
 
 </div>
@@ -343,13 +369,13 @@ permalink: /axio/organization/workspace/create-workspace-ui/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/axio/organization/project/create-project-platform-as-code/' | relative_url }}">
-        ← Create Project using Platform as Code
+        href="{{ '/kaptan/platform/operations-hub/' | relative_url }}">
+        ← Kubernetes Operations Hub
     </a>
 
     <a class="nav-button next"
-        href="{{ '/axio/organization/workspace/create-workspace-platform-as-code/' | relative_url }}">
-        Create Workspace using Platform as Code →
+        href="{{ '/kaptan/platform/fleet/register-cluster-platform-as-code/' | relative_url }}">
+        Register cluster using Platform as Code →
     </a>
 
 </div>

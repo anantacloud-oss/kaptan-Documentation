@@ -510,8 +510,8 @@ permalink: /kaptan/developer-portal/gitops/
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/developer-portal/pipelines/' | relative_url }}">
-       Pipelines →
+       href="{{ '/kaptan/developer-portal/plugins/' | relative_url }}">
+       Plugins →
     </a>
 
 </nav>

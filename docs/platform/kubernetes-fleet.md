@@ -368,13 +368,13 @@ permalink: /kaptan/platform/fleet/kubernetes-fleet/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/platform/operations-hub/' | relative_url }}">
+        href="{{ '/kaptan/platform/kubernetes-operations-hub/' | relative_url }}">
         ← Kubernetes Operations Hub
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/platform/fleet/register-cluster-platform-as-code/' | relative_url }}">
-        Register cluster using Platform as Code →
+        href="{{ '/kaptan/optimize/overview/' | relative_url }}">
+        Optimize Overview →
     </a>
 
 </div>

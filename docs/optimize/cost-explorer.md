@@ -266,7 +266,7 @@ Monitor Kubernetes **allocation**, **compute-layer segregation**, and **burn tre
               <input value="Projected save" readonly aria-label="KPI name">
               <span>→</span>
               <input value="projectedSave (recommendations)" readonly aria-label="KPI field">
-            </motion>
+            </div>
           </div>
 
           <div class="axio-config-box">

@@ -1,17 +1,17 @@
 ---
 layout: default
-title: Create Project from UI
-parent: Projects
-grand_parent: Organization
+title: Kubernetes Operations Hub
+parent: Platform
+grand_parent: Kaptan
 nav_order: 1
-permalink: /axio/organization/project/create-project-ui/
+permalink: /kaptan/platform/operations-hub/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
 
-# <img src="{{ '/assets/icons/folder.svg' | relative_url }}" class="page-icon" alt="Project"> Create a Project from UI
+# <img src="{{ '/assets/icons/grid.svg' | relative_url }}" class="page-icon" alt="Operations Hub"> Kubernetes Operations Hub
 
-Follow these steps to create a Project using the Axio web interface.
+Use the **Operations Hub** to get a unified view of your Kubernetes fleet—health, performance, security, and cost—scoped to your organization and optional cluster selection.
 
 <div class="prerequisite-box">
 
@@ -24,19 +24,19 @@ Follow these steps to create a Project using the Axio web interface.
 </div>
 
 <p>
-Ensure that you have permission to create Projects in your Organization before creating a Project.
+You must be signed in to a Kaptan organization. Live KPIs and charts require at least one <strong>connected</strong> cluster (agent online). Metrics are not fabricated when the API is unreachable.
 </p>
 
-<p><strong>Who can create projects:</strong></p>
+<p><strong>Who can use the Operations Hub:</strong></p>
 
 <ul>
-<li><strong>Owner</strong> and <strong>Admin</strong> — can always create projects (when the Create Project action is available).</li>
-<li><strong>Member</strong> — can create projects when granted organization-wide access. Members with <strong>project-, workspace-, or environment-scoped</strong> access only cannot create new projects.</li>
-<li><strong>Viewer</strong> and <strong>Unassigned</strong> — cannot create projects.</li>
+<li><strong>Owner</strong>, <strong>Admin</strong>, <strong>Member</strong>, and <strong>Viewer</strong> — can open <strong>Platform → Operations Hub</strong> when they have platform access.</li>
+<li><strong>Viewer</strong> — read-only; exploration links respect RBAC.</li>
+<li><strong>Unassigned</strong> — cannot use the control plane until given a role.</li>
 </ul>
 
 <p>
-If you lack permission, the <strong>Create Project</strong> button is disabled and a tooltip explains why. Contact an organization Owner or Admin to assign the appropriate role via <strong>Administration → Roles & Access</strong>.
+To register clusters or change org settings, you typically need <strong>Admin</strong> or <strong>Owner</strong> (and permissions such as <code>clusters:write</code>). Contact an administrator via <strong>Administration → Users and Teams</strong> if scope selectors stay empty.
 </p>
 
 </div>
@@ -55,10 +55,10 @@ If you lack permission, the <strong>Create Project</strong> button is disabled a
 
 <div class="step-content">
 
-<h3>Sign in to Axio</h3>
+<h3>Sign in to Kaptan</h3>
 
 <p>
-Sign in to the Axio platform using your email and password, plus your <strong>Organization ID</strong> — an 8-character code shown on <strong>Organization → Overview</strong>. Use the Organization ID at sign-in, not the organization display name or slug.
+Sign in with your <strong>Organization ID</strong> (8-character code at login—not the display name), then your password or SSO. After authentication, your session is scoped to that tenant.
 </p>
 
 </div>
@@ -71,14 +71,14 @@ Sign in to the Axio platform using your email and password, plus your <strong>Or
 
 <div class="step-content">
 
-<h3>Go to Projects</h3>
+<h3>Open the Operations Hub</h3>
 
 <p>Navigate to:</p>
 
-<p><strong>Organization → Projects</strong></p>
+<p><strong>Platform → Operations Hub</strong> (home, <code>/</code>)</p>
 
 <p>
-If no projects exist yet, you can also click <strong>Create Your First Project</strong> from the empty state on the same page.
+The page title is <strong>Kubernetes Operations Hub</strong> with the subtitle: <em>Unified view of your Kubernetes fleet—health, performance, security, and cost.</em>
 </p>
 
 </div>
@@ -91,10 +91,21 @@ If no projects exist yet, you can also click <strong>Create Your First Project</
 
 <div class="step-content">
 
-<h3>Click Create Project</h3>
+<h3>Set header scope</h3>
 
 <p>
-Click the <strong>Create Project</strong> button on the Projects page toolbar (or <strong>Create Your First Project</strong> when the list is empty).
+In the top header, set filters that narrow fleet data:
+</p>
+
+<ul>
+<li><strong>Organization</strong> — current tenant (read-only on the hub).</li>
+<li><strong>Provider</strong> — All providers or a specific cloud (AWS, Azure, GCP, on-prem, etc.).</li>
+<li><strong>Environment</strong> — All environments or a GitOps environment label attached to clusters.</li>
+<li><strong>Cluster</strong> — <strong>All Clusters</strong> or one registered cluster (for example <code>kaptan-local</code>).</li>
+</ul>
+
+<p>
+Only clusters with status <strong>connected</strong> can be selected for single-cluster hub scope. If you pick a disconnected cluster, Kaptan clears the selection and explains that the cluster is not connected yet.
 </p>
 
 </div>
@@ -107,14 +118,15 @@ Click the <strong>Create Project</strong> button on the Projects page toolbar (o
 
 <div class="step-content">
 
-<h3>Fill in Project Details</h3>
+<h3>Choose a time range and refresh</h3>
 
-<p>Provide the following information in the Create Project dialog:</p>
+<p>
+On the hub toolbar, select a lookback window: <strong>1H</strong>, <strong>6H</strong>, <strong>24H</strong>, <strong>7D</strong>, or <strong>30D</strong>. Use <strong>Refresh</strong> to pull live data from the control plane and connected agents.
+</p>
 
-<ul>
-<li><strong>Name</strong> (required) — A unique display name for the project within your organization. Axio auto-generates an internal slug from the name. Names are compared case-insensitively (<code>ecommerce</code> and <code>Ecommerce</code> cannot both exist).</li>
-<li><strong>Description</strong> (optional) — A short summary of the project's purpose.</li>
-</ul>
+<p>
+While data is loading, cards show inline skeletons—not placeholder production numbers.
+</p>
 
 </div>
 
@@ -126,15 +138,20 @@ Click the <strong>Create Project</strong> button on the Projects page toolbar (o
 
 <div class="step-content">
 
-<h3>Review and Confirm</h3>
+<h3>Read KPI cards</h3>
 
 <p>
-Review the entered information and click <strong>Create</strong> to save the project. Click <strong>Cancel</strong> or the back arrow to close the dialog without saving — no changes are made.
+The top row of metric cards summarizes the current scope (each card links to a deeper view when data is available):
 </p>
 
-<p>
-While the project is being created, the button shows <strong>Saving…</strong>. If the name already exists or validation fails, an error message appears in the dialog.
-</p>
+<ul>
+<li><strong>Cluster</strong> (single-cluster scope) or <strong>Clusters</strong> (fleet) — connection status; for example <strong>Connected · agent online</strong>.</li>
+<li><strong>Namespaces</strong> — count on the selected cluster or across the fleet.</li>
+<li><strong>Workloads</strong> — total workloads with running count and trend/sparkline when live.</li>
+<li><strong>Pods</strong> — running vs failed counts.</li>
+<li><strong>Nodes</strong> — total and ready nodes.</li>
+<li><strong>Security</strong> — compliance and vulnerability posture score when assessments exist.</li>
+</ul>
 
 </div>
 
@@ -146,15 +163,22 @@ While the project is being created, the button shows <strong>Saving…</strong>.
 
 <div class="step-content">
 
-<h3>Project Created</h3>
+<h3>Review operational panels</h3>
 
 <p>
-On success, the dialog closes and the new project appears in the <strong>Organization → Projects</strong> list. You are automatically granted access to the project you created.
+Below the KPIs, use the dashboard panels to drill into operations:
 </p>
 
-<p>
-The project is now ready to contain <strong>Workspaces</strong>. Environments are created within workspaces, not directly on the project.
-</p>
+<ul>
+<li><strong>Node health</strong> or <strong>Cluster health</strong> — donut view of healthy vs degraded capacity (wording depends on fleet vs single-cluster scope).</li>
+<li><strong>Resource utilization</strong> — CPU, memory, and storage gauges when telemetry is available.</li>
+<li><strong>Cost and efficiency</strong> — estimated monthly spend, savings hints, link to <strong>Optimize</strong>.</li>
+<li><strong>Workload distribution</strong> — Deployments, StatefulSets, and other kinds.</li>
+<li><strong>Pod status</strong> — Running, pending, failed phases.</li>
+<li><strong>Security overview</strong> — Critical/High/Medium/Low findings with <strong>View findings</strong> → Governance.</li>
+<li><strong>AI insights</strong>, <strong>Recent events</strong>, and <strong>Compliance overview</strong> when integrations supply data.</li>
+<li><strong>Cluster inventory</strong> — table of registered clusters with <strong>+ Add cluster</strong> → Fleet.</li>
+</ul>
 
 </div>
 
@@ -168,46 +192,53 @@ The project is now ready to contain <strong>Workspaces</strong>. Environments ar
 
 <div class="form-header">
 
-<h2>Create Project</h2>
+<h2>Header scope</h2>
 
 </div>
 
 <label>
 
-Name *
+Organization
 
-<input
-type="text"
-placeholder="e.g. ecommerce">
+<select disabled>
+<option>anantacloud</option>
+</select>
 
 </label>
 
 <label>
 
-Description
+Provider
 
-<textarea
-placeholder="Enter description (optional)"
-rows="4"></textarea>
+<select>
+<option>All providers</option>
+</select>
 
 </label>
 
+<label>
 
-<div class="form-actions">
+Environment
 
-<button class="cancel-btn">
+<select>
+<option>All environments</option>
+</select>
 
-Cancel
+</label>
 
-</button>
+<label>
 
-<button class="create-btn">
+Cluster
 
-Create
+<select>
+<option>kaptan-local</option>
+</select>
 
-</button>
+</label>
 
-</div>
+<p class="go-hint" style="margin-top:12px;">
+Time range: <strong>24H</strong> · <button type="button" class="create-btn" style="display:inline;padding:4px 10px;">Refresh</button>
+</p>
 
 </div>
 
@@ -217,55 +248,78 @@ Create
 
 ---
 
-<!-- ==================================================
-     FIELD REFERENCE
-     ================================================== -->
-
 <section class="field-reference-section">
 
-  <h2>Field reference</h2>
+  <h2>Scope and toolbar reference</h2>
 
   <div class="field-reference-table-wrapper">
     <table class="field-reference-table">
       <thead>
         <tr>
-          <th>Field</th>
+          <th>Control</th>
           <th>Required</th>
-          <th>Rules</th>
+          <th>Behavior</th>
         </tr>
       </thead>
 
       <tbody>
         <tr>
-          <td><strong>Name</strong></td>
+          <td><strong>Organization</strong></td>
           <td>
             <span class="required-badge yes">Yes</span>
           </td>
           <td>
-            Must not be empty. Must be unique within the organization
-            (case-insensitive). A URL-safe slug is generated automatically.
+            Set by login. All fleet inventory and hub APIs are tenant-scoped.
           </td>
         </tr>
 
         <tr>
-          <td><strong>Description</strong></td>
+          <td><strong>Provider</strong></td>
           <td>
             <span class="required-badge no">No</span>
           </td>
           <td>
-            Free text. Shown on the Projects list and project detail page.
+            Filters the fleet table and hub aggregates by cluster provider metadata.
           </td>
         </tr>
 
         <tr>
-          <td><strong>Sensitive</strong></td>
+          <td><strong>Environment</strong></td>
           <td>
             <span class="required-badge no">No</span>
           </td>
           <td>
-            Defaults to off. When enabled, restricts delete, archive, and
-            destroy operations — see below. Requires permission to update
-            the project to change later.
+            Filters clusters associated with the selected GitOps environment name(s).
+          </td>
+        </tr>
+
+        <tr>
+          <td><strong>Cluster</strong></td>
+          <td>
+            <span class="required-badge no">No</span>
+          </td>
+          <td>
+            <strong>All Clusters</strong> for fleet-wide KPIs, or one <strong>connected</strong> cluster for node-level health and per-cluster counts.
+          </td>
+        </tr>
+
+        <tr>
+          <td><strong>Time range (1H–30D)</strong></td>
+          <td>
+            <span class="required-badge no">No</span>
+          </td>
+          <td>
+            Default <strong>24H</strong>. Affects trends and FinOps panels tied to the selected window.
+          </td>
+        </tr>
+
+        <tr>
+          <td><strong>Refresh</strong></td>
+          <td>
+            <span class="required-badge no">No</span>
+          </td>
+          <td>
+            Re-fetches home summary, fleet inventory, utilization, vulnerabilities, and related hub sources.
           </td>
         </tr>
       </tbody>
@@ -274,100 +328,76 @@ Create
 
 </section>
 
-
 ## What Happens Next?
 
-After creating the Project:
+After you orient on the Operations Hub:
 
-- The Project becomes available under **Organization → Projects** and on the project detail page.
-- You can add one or more **Workspaces** to the Project.
-- Workspaces can contain **Environments**.
-- You can mark the Project as **Sensitive** during creation or when editing the project.
-- You can **archive the Project** when it is no longer required (see below).
-- To change the name, description, or sensitive flag later, open the project row actions and choose **Edit**, or edit from the project detail page.
-
-
+- Open **Platform → Fleet** to register clusters, run connection tests, manage groups, and reconcile drift.
+- Use **Resources** (Explorer) for day-two Kubernetes operations on the selected cluster.
+- Follow KPI links to namespaces, workloads, pods, nodes, or **Governance** for security.
+- Open **Optimize** from the cost card when FinOps data is configured.
+- Open **Operations Center</strong> (<code>/ops</code>) from recent events for correlated incidents.
+- Launch the **AI Assistant** from the top bar for redacted, cluster-aware help.
 
 <div class="resource-grid-info">
 
-<div class="resource-card project" id="make-a-project-sensitive">
+<div class="resource-card project" id="disconnected-clusters">
 
     <div class="card-title">
 
-        <img class="project-icon" src="{{ '/assets/icons/folder.svg' | relative_url }}"
-             alt="Projects">
+        <img class="project-icon" src="{{ '/assets/icons/layers.svg' | relative_url }}"
+             alt="Fleet">
 
-        <h3>Make a Project Sensitive</h3>
+        <h3>Disconnected or offline clusters</h3>
 
     </div>
 
     <p>
-        A Project can be marked as <strong>Sensitive</strong> when creating it or when editing it later. Use this for production-critical or compliance-bound projects that must not be accidentally removed or destroyed.
+        If every registered cluster is offline, the hub shows a <strong>fleet entry banner</strong> with a path to Fleet—not simulated workload counts.
     </p>
 
     <ul>
 
-        <li>Sensitive Projects cannot be deleted</li>
+        <li>Cluster KPI shows status such as <code>disconnected</code> or <code>pending</code></li>
 
-        <li>Sensitive Projects cannot be archived</li>
+        <li>Single-cluster selection is blocked until status is <strong>connected</strong></li>
 
-        <li>Destroy deployments for linked stacks are blocked</li>
-
-        <li>Infrastructure managed through linked stacks cannot be torn down via destroy deployments while the project remains sensitive</li>
+        <li>Restart or re-register the cluster agent and confirm kube API reachability from the control plane</li>
 
     </ul>
 
-    <p>
-        <strong>Who can change it:</strong> Users with permission to update projects (typically Owner, Admin, or an authorized Member).
-    </p>
-
 </div>
 
-
-<div class="resource-card workspace" id="archive-a-project">
+<div class="resource-card workspace" id="utilization-unavailable">
 
     <div class="card-title">
 
-        <img class="workspace-icon" src="{{ '/assets/icons/boxes.svg' | relative_url }}"
-             alt="Workspaces">
+        <img class="workspace-icon" src="{{ '/assets/icons/activity.svg' | relative_url }}"
+             alt="Utilization">
 
-        <h3>Archive a Project</h3>
+        <h3>Utilization or cost unavailable</h3>
 
     </div>
 
     <p>
-       Archive a Project when it is no longer actively required. Archiving is a soft deactivation — the project is retained for reference but treated as inactive.
+        **Resource utilization** needs metrics (for example Prometheus/cAdvisor via marketplace or cluster telemetry). **Cost and efficiency** needs FinOps/OpenCost integration.
     </p>
 
-    <h4>Behavior</h4>
+    <h4>What you see</h4>
 
     <ul>
 
-        <li>Archived Projects are retained for reference and can be <strong>unarchived</strong> later</li>
+        <li>Inline message: connect Prometheus or cluster agents—link to <strong>Marketplace</strong></li>
 
-        <li>Archived Projects are not available for ongoing operations</li>
+        <li>Cost card may show <strong>Not available yet</strong> instead of dollar estimates</li>
 
-        <li>Sensitive Projects cannot be archived</li>
-
-        <li><strong>System</strong> and <strong>Git-managed</strong> projects (including the auto-provisioned Default Project) cannot be archived from the UI</li>
+        <li>KPI counts for workloads and pods still work when the cluster agent is online</li>
 
     </ul>
-
-    <h4>Archive vs delete</h4>
-
-    <ul>
-        <li><strong>Archive</strong> — Reversible; project data is kept; workspaces may remain attached</li>
-        <li><strong>Delete</strong> — Permanent; requires typed confirmation; the project must contain <strong>no workspaces</strong> and must not be sensitive</li>
-    </ul>
-
-    <p>
-        <strong>How to archive:</strong> On <strong>Organization → Projects</strong>, open the row actions menu for the project and choose <strong>Archive</strong>. To restore, choose <strong>Unarchive</strong> on an archived project.
-    </p>
-
- </div>
 
 </div>
 
+</div>
 
 <div class="tip-box">
 
@@ -376,37 +406,35 @@ After creating the Project:
         <img src="{{ '/assets/icons/lightbulb.svg' | relative_url }}"
              alt="Tip">
 
-        <h3>Default project and unassigning workspaces</h3>
+        <h3>All Clusters vs one cluster</h3>
 
     </div>
 
     <p>
-        Every organization is provisioned with a system <strong>Default Project</strong> (with a Default Workspace and Default Environment). This resource cannot be archived or deleted from the UI.
+        Use <strong>All Clusters</strong> for fleet health donuts, inventory totals, and disconnected counts. Select a <strong>connected</strong> cluster to align the hub with a single operations picture—matching the header filters in the UI (organization, provider, environment, cluster).
     </p>
 
     <p>
-        A Workspace can be unassigned from its current Project. When unassigned, the workspace and any environments inside it are moved to the <strong>Default Project</strong>. Git-managed and system workspaces cannot be unassigned.
+        Hub data is live from the control plane (<code>useKaptanClusterOverview</code> / home APIs). If you enable UI V2 in development, restart the frontend dev server after upgrades so the hub does not show a stale build.
     </p>
 
 </div>
-
-
 
 <div class="page-navigation">
 
 <a
 class="nav-button previous"
-href="{{ '/axio/organization/overview/' | relative_url }}">
+href="{{ '/kaptan/' | relative_url }}">
 
-← Overview
+← Platform overview
 
 </a>
 
 <a
 class="nav-button next"
-href="{{ '/axio/organization/project/create-project-platform-as-code/' | relative_url }}">
+href="{{ '/kaptan/platform/fleet/' | relative_url }}">
 
-Create Project using Platform as Code →
+Fleet inventory →
 
 </a>
 

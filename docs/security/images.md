@@ -6,7 +6,7 @@ title: Images
 permalink: /kaptan/security/images/
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/drift-detection.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
 
 # Images
 

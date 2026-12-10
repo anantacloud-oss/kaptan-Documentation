@@ -276,17 +276,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/platform/fleet/' | relative_url }}">
+href="{{ '/kaptan/platform/fleet/kubernetes-fleet/' | relative_url }}">
 
-← Fleet from the UI
+← Fleet
 
 </a>
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/optimize/cost-explorer/' | relative_url }}">
+href="{{ '/kaptan/optimize/resource-atlas/' | relative_url }}">
 
-Cost Explorer →
+Resource Atlas →
 
 </a>
 

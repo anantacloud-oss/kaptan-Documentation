@@ -613,8 +613,8 @@ Policy content and enforcement span three engines plus operational wrappers:
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/administration/audit/' | relative_url }}">
-        Audit logs →
+        href="{{ '/kaptan/developer-portal/catalog/' | relative_url }}">
+        Catalog →
     </a>
 
 </div>

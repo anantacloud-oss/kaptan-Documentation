@@ -1,9 +1,9 @@
 ---
 layout: default
 nav_order: 3
-parent: Operations
-title: Cost Explorer
-permalink: /axio/operations/cost/
+parent: Developer Portal
+title: GitOps
+permalink: /kaptan/developer-portal/gitops/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -13,22 +13,21 @@ permalink: /axio/operations/cost/
   <header class="cost-hero">
     <div class="cost-hero-top">
       <div class="cost-hero-icon" aria-hidden="true">◈</div>
-      <span class="cost-eyebrow">OPERATIONS / FINOPS</span>
+      <span class="cost-eyebrow">DEVELOPER PORTAL / GITOPS</span>
     </div>
 
-    <h1>Cost Explorer</h1>
+    <h1>GitOps</h1>
 
     <p class="cost-hero-description">
-      Understand cloud spending, estimate infrastructure costs, identify
-      savings opportunities, and reconcile actual billing with attributed
-      resource usage — all from one place.
+      Manage Git repositories that continuously reconcile Kubernetes applications to your clusters.
+      Track sync health, environment promotion, approval gates, and policy compliance from one control plane.
     </p>
 
     <div class="cost-hero-tags">
-      <span>Cloud billing</span>
-      <span>IaC cost estimates</span>
-      <span>FinOps optimization</span>
-      <span>Finance reconciliation</span>
+      <span>Declarative delivery</span>
+      <span>Multi-environment sync</span>
+      <span>Approval gates</span>
+      <span>Policy enforcement</span>
     </div>
   </header>
 
@@ -36,14 +35,10 @@ permalink: /axio/operations/cost/
     <div class="cost-section-kicker">GETTING STARTED</div>
 
     <p class="cost-intro">
-      Open <strong>Operations → Cost Explorer</strong> for
-      <strong>authoritative cloud billing</strong>,
-      <strong>IaC planning estimates</strong>, showback, optimization,
-      and <strong>finance reconciliation</strong>.
-      Select a <strong>Terraform stack</strong>, choose a
-      <strong>pricing engine</strong>, run <strong>Scan now</strong>,
-      and review rollups across your organization hierarchy — before
-      or after deployment.
+      Open <strong>Developer Portal → GitOps</strong> (<code>/gitops</code>) for a live tenant dashboard from
+      <code>/api/gitops/dashboard</code>. Connect <strong>source control</strong>, register repositories, define
+      <strong>GitOps applications</strong> bound to <strong>environments</strong> on fleet clusters, then sync with
+      optional <strong>dual-control approvals</strong> and OPA / Gatekeeper / Kyverno checks before apply.
     </p>
 
     <div class="cost-access-grid">
@@ -51,8 +46,8 @@ permalink: /axio/operations/cost/
         <div class="cost-access-icon cost-access-icon-blue" aria-hidden="true">◉</div>
         <div>
           <h3>Read access</h3>
-          <code>cost:read</code>
-          <p>View cost estimates, billing summaries, showback, anomalies, and invoices.</p>
+          <code>deploy:read</code>
+          <p>View GitOps overview, applications, repositories, sync history, and pending approvals.</p>
         </div>
       </article>
 
@@ -60,8 +55,8 @@ permalink: /axio/operations/cost/
         <div class="cost-access-icon cost-access-icon-purple" aria-hidden="true">⚙</div>
         <div>
           <h3>Management access</h3>
-          <code>cost:manage</code>
-          <p>Run scans, save schedules, sync billing, reconcile costs, and manage alerts.</p>
+          <code>deploy:write</code>
+          <p>Register apps, trigger syncs, configure environments, and approve or reject sync requests when eligible.</p>
         </div>
       </article>
     </div>
@@ -69,93 +64,91 @@ permalink: /axio/operations/cost/
     <div class="cost-info-box">
       <div class="cost-info-icon" aria-hidden="true">ⓘ</div>
       <div>
-        <h3>Why cost analysis?</h3>
+        <h3>Why GitOps in Kaptan?</h3>
         <p>
-          Cost analysis shows estimated and actual spend so you can compare
-          options, evaluate rightsizing and commitment purchases, reconcile
-          cloud bills to attributed inventory, and catch budget or anomaly
-          spikes before they surprise finance.
+          Git remains the source of truth while Kaptan handles reconciliation to connected clusters, records sync
+          attempts, surfaces <strong>drifted</strong> applications, and enforces governance before changes land in
+          production namespaces.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="cost-section" id="stack-cost-analysis">
+  <section class="cost-section" id="register-and-apps">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">01</span>
       <div>
-        <h2>Stack-level cost analysis</h2>
-        <p>Estimate infrastructure costs before or after deployment.</p>
+        <h2>Repositories and applications</h2>
+        <p>Connect Git and register workloads for continuous delivery.</p>
       </div>
     </div>
 
     <p>
-      In the <strong>Stack-level cost analysis</strong> section, select a
-      <strong>Terraform stack</strong> and <strong>pricing engine</strong>,
-      then run <strong>Scan now</strong>. Each scan prices all Terraform
-      workspaces in that stack.
+      Use <strong>Register Repository</strong> on the GitOps header (or <code>?register=1</code> on the Applications tab)
+      to browse synced repos from <strong>Administration → Integrations → Source control</strong> and create a
+      GitOps application. Each app points at a repo path, branch or revision, target <strong>environment</strong>, and
+      registered <strong>cluster</strong>.
     </p>
 
     <div class="cost-action-panel">
       <div class="cost-action-panel-heading">
         <span class="cost-action-icon" aria-hidden="true">↻</span>
         <div>
-          <h3>Configure recurring scans</h3>
-          <p>Automate cost estimates on a schedule for each stack.</p>
+          <h3>Automatic refresh on push</h3>
+          <p>Webhook-driven reconciliation when Git changes land.</p>
         </div>
       </div>
 
       <p>
-        Expand <strong>Schedule for &lt;stack&gt;</strong> to enable a
-        recurring scan.
+        Configure your forge to call <code>POST /api/v1/gitops/webhooks/github</code> (see <strong>Settings</strong> tab)
+        so pushes trigger an immediate refresh without manual sync only.
       </p>
 
       <div class="cost-schedule-grid">
         <div class="cost-schedule-item">
-          <strong>Daily</strong>
-          <span>Run every day at the configured local time.</span>
+          <strong>Manual sync</strong>
+          <span>Trigger sync from the application detail view.</span>
         </div>
         <div class="cost-schedule-item">
-          <strong>Weekly</strong>
-          <span>Choose a day of the week and local time.</span>
+          <strong>Auto sync</strong>
+          <span>Reconcile when Git revision changes (app configuration).</span>
         </div>
         <div class="cost-schedule-item">
-          <strong>Monthly</strong>
-          <span>Choose a day from 1–28 and local time.</span>
+          <strong>Promotion</strong>
+          <span>Move revisions across environments when promotion rules allow.</span>
         </div>
       </div>
     </div>
 
-    <h3 class="cost-subheading">Choose your pricing engine</h3>
+    <h3 class="cost-subheading">Delivery models</h3>
 
     <div class="cost-engine-grid">
       <article class="cost-engine-card cost-engine-built-in">
         <div class="cost-engine-card-top">
           <span class="cost-engine-icon" aria-hidden="true">◇</span>
-          <span class="cost-engine-label">ALWAYS AVAILABLE</span>
+          <span class="cost-engine-label">PLATFORM APPS</span>
         </div>
-        <h3>Built-in pricing</h3>
-        <p>Planning-layer cost estimates available without an Infracost integration.</p>
+        <h3>GitOps applications</h3>
+        <p>Manifests in Git reconciled to namespaces on registered clusters (bootstrap paths supported).</p>
       </article>
 
       <article class="cost-engine-card cost-engine-infracost">
         <div class="cost-engine-card-top">
           <span class="cost-engine-icon" aria-hidden="true">↗</span>
-          <span class="cost-engine-label">WHEN CONFIGURED</span>
+          <span class="cost-engine-label">RELATED</span>
         </div>
-        <h3>Configured Infracost</h3>
+        <h3>PAC &amp; Pipelines</h3>
         <p>
-          Provider-accurate estimates when Infracost is configured under
-          <strong>Administration → Integrations → Infracost</strong>.
+          <strong>My applications</strong> covers PAC lifecycle; <strong>Pipelines</strong> adds workflow automation
+          with approval stages—complementary to GitOps sync.
         </p>
       </article>
     </div>
 
     <p>
-      In-app planning totals and estimate counts appear in the stack scan
-      summary. Use the <strong>display currency</strong> chip in the page
-      header to view amounts in a supported display currency where configured.
+      Environments are created <strong>per cluster</strong> (not a global org list). Set approval rules, promotion order,
+      and <strong>block self-approval</strong> on the environment in the <strong>Settings</strong> tab.
     </p>
 
   </section>
@@ -165,82 +158,72 @@ permalink: /axio/operations/cost/
     <div class="cost-section-heading">
       <span class="cost-section-number">02</span>
       <div>
-        <h2>Overview and monitoring</h2>
-        <p>Important cost information stays visible above the result tabs.</p>
+        <h2>Overview dashboard</h2>
+        <p>KPIs and charts on the <strong>Overview</strong> tab.</p>
       </div>
     </div>
 
     <p>
-      These panels are not separate tabs — they sit above the six result tabs.
+      These panels sit on the Overview tab; other tabs deep-dive into tables and configuration.
     </p>
 
     <div class="cost-overview-grid">
 
       <article class="cost-overview-card">
         <span class="cost-overview-icon cost-overview-purple" aria-hidden="true">◈</span>
-        <h3>Overview hero</h3>
-        <p>Monthly spend, savings opportunity, authoritative versus planning scope, and reconciliation hints.</p>
+        <h3>KPI strip</h3>
+        <p>Applications, Repositories, Sync success rate, Sync failures, Avg. sync duration, Drifted applications.</p>
       </article>
 
       <article class="cost-overview-card">
         <span class="cost-overview-icon cost-overview-orange" aria-hidden="true">⚑</span>
-        <h3>Alert history</h3>
-        <p>Review recent budget and billing alerts.</p>
+        <h3>Application status</h3>
+        <p>Donut of Synced, Out of Sync, Syncing, Failed, and Unknown states.</p>
       </article>
 
       <article class="cost-overview-card">
         <span class="cost-overview-icon cost-overview-blue" aria-hidden="true">☁</span>
-        <h3>Cloud billing</h3>
-        <p>
-          Connect and sync AWS, Azure, and GCP billing sources.
-          View charts and sync run history.
-          <code>cost:manage</code> is required to sync.
-        </p>
+        <h3>Sync activity trend</h3>
+        <p>Succeeded vs failed sync attempts over the selected time window.</p>
       </article>
 
       <article class="cost-overview-card">
         <span class="cost-overview-icon cost-overview-green" aria-hidden="true">⇄</span>
-        <h3>Finance reconciliation</h3>
-        <p>
-          Compare cloud bills with attributed spend, investigate variance,
-          and drill into details. Running reconciliation requires
-          <code>cost:manage</code>.
-        </p>
+        <h3>Health by cluster</h3>
+        <p>Healthy applications per registered cluster with percentage health.</p>
       </article>
 
       <article class="cost-overview-card cost-overview-card-wide">
         <span class="cost-overview-icon cost-overview-purple" aria-hidden="true">▤</span>
-        <h3>Stack-level cost analysis</h3>
-        <p>Run on-demand scans and configure recurring schedules for Terraform stacks.</p>
+        <h3>GitOps health &amp; policy compliance</h3>
+        <p>Ring metrics for reconciliation health and policy posture; AI insights with links to failing apps.</p>
       </article>
 
     </div>
 
     <div class="cost-note">
-      <strong>Budget and anomaly alerts</strong>
+      <strong>Cluster filter</strong>
       <p>
-        Open <strong>Budget and anomaly alerts</strong> from the overview
-        hero to configure warning and critical budget thresholds, anomaly
-        deltas, and email notifications.
+        Use the header <strong>Cluster</strong> selector (All clusters or one cluster) to narrow applications,
+        events, and health rings. Combine with the <strong>time window</strong> control and <strong>Refresh</strong>.
       </p>
     </div>
 
   </section>
 
-  <section class="cost-section" id="cost-workflow">
+  <section class="cost-section" id="gitops-workflow">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">03</span>
       <div>
         <h2>How it works</h2>
-        <p>From infrastructure discovery to financial insights.</p>
+        <p>From Git commit to reconciled cluster state.</p>
       </div>
     </div>
 
     <p>
-      Axio discovers Terraform resources in the selected stack and, when
-      billing is connected, ingests authoritative cloud usage. Results feed
-      forecasts, showback, chargeback, opportunities, and anomaly detection.
+      Kaptan reads desired state from Git (and environment configuration), evaluates policy, optionally waits for
+      approvals, then applies manifests to the target cluster API.
     </p>
 
     <div class="cost-flow">
@@ -248,8 +231,8 @@ permalink: /axio/operations/cost/
       <article class="cost-flow-card cost-flow-blue">
         <div class="cost-flow-icon" aria-hidden="true">▱</div>
         <span class="cost-flow-step">STEP 01</span>
-        <strong>Select stack</strong>
-        <p>Choose a Terraform stack and pricing engine.</p>
+        <strong>Commit in Git</strong>
+        <p>Change manifests on the tracked branch or path.</p>
       </article>
 
       <div class="cost-flow-arrow" aria-hidden="true">→</div>
@@ -257,8 +240,8 @@ permalink: /axio/operations/cost/
       <article class="cost-flow-card cost-flow-green">
         <div class="cost-flow-icon" aria-hidden="true">◉</div>
         <span class="cost-flow-step">STEP 02</span>
-        <strong>Scan and price</strong>
-        <p>Price each Terraform workspace and/or sync cloud billing.</p>
+        <strong>Detect &amp; plan</strong>
+        <p>Webhook or manual sync builds a revision and policy report.</p>
       </article>
 
       <div class="cost-flow-arrow" aria-hidden="true">→</div>
@@ -266,8 +249,8 @@ permalink: /axio/operations/cost/
       <article class="cost-flow-card cost-flow-purple">
         <div class="cost-flow-icon" aria-hidden="true">▥</div>
         <span class="cost-flow-step">STEP 03</span>
-        <strong>Roll up spend</strong>
-        <p>Consolidate totals by organization, project, workspace, environment, and stack.</p>
+        <strong>Approve (if required)</strong>
+        <p>Protected environments queue sync requests until approvers decide.</p>
       </article>
 
       <div class="cost-flow-arrow" aria-hidden="true">→</div>
@@ -275,21 +258,21 @@ permalink: /axio/operations/cost/
       <article class="cost-flow-card cost-flow-orange">
         <div class="cost-flow-icon" aria-hidden="true">♧</div>
         <span class="cost-flow-step">STEP 04</span>
-        <strong>Generate insights</strong>
-        <p>Identify savings, commitments, anomalies, reconciliation differences, and chargeback.</p>
+        <strong>Reconcile</strong>
+        <p>Apply to cluster; record Synced, Out of Sync, or Failed.</p>
       </article>
 
     </div>
 
   </section>
 
-  <section class="cost-section" id="cost-tabs">
+  <section class="cost-section" id="gitops-tabs">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">04</span>
       <div>
         <h2>Page tabs</h2>
-        <p>Explore detailed views of infrastructure spending and optimization.</p>
+        <p>Explore GitOps views (<code>?view=</code> in the URL).</p>
       </div>
     </div>
 
@@ -303,40 +286,43 @@ permalink: /axio/operations/cost/
         </thead>
         <tbody>
           <tr>
-            <td><strong class="cost-table-label">Overview</strong></td>            
-            <td>Allocation coverage, budget utilization, savings breakdown, spend by team, top recommendations, cost estimates, and finance trust metrics.</td>
+            <td><strong class="cost-table-label">Overview</strong></td>
+            <td>KPIs, status donut, sync trend, apps by environment, recent events, rings, apps table, connected repos.</td>
           </tr>
           <tr>
-            <td><strong class="cost-table-label">Costs</strong></td>
-            <td>Monthly cost, annual forecast, potential savings, idle resources, cost by Terraform target, optimization recommendations, and cost estimates.</td>
+            <td><strong class="cost-table-label">Applications</strong></td>
+            <td>Full application inventory, embedded app detail, create/register flows, per-app sync.</td>
           </tr>
           <tr>
-            <td><strong class="cost-table-label">Showback</strong></td>
-            <td>Consolidated spend grouped by dimension from cost estimates or inventory.</td>
+            <td><strong class="cost-table-label">Repositories</strong></td>
+            <td>Repos in use plus synced integrations with no apps yet; register new apps from here.</td>
           </tr>
           <tr>
-            <td><strong class="cost-table-label">Opportunities</strong></td>
-            <td>Commitment recommendations such as Savings Plans and Reserved Instances, rightsizing, advisor-style opportunities, and optional FinOps remediation tickets.</td>
+            <td><strong class="cost-table-label">Sync History</strong></td>
+            <td>Recorded sync attempts with revision, status, duration, and messages (filter by app).</td>
           </tr>
           <tr>
-            <td><strong class="cost-table-label">Chargeback</strong></td>
-            <td>Generate monthly invoices by scope, list invoices, and download CSV exports.</td>
+            <td><strong class="cost-table-label">Policies</strong></td>
+            <td>Pending <strong>approval queue</strong>, environment approval settings, links to Governance.</td>
           </tr>
           <tr>
-            <td><strong class="cost-table-label">Anomalies</strong></td>
-            <td>Unexpected spend spikes from snapshot comparison, including severity, dimension, source, and status.</td>
+            <td><strong class="cost-table-label">Events</strong></td>
+            <td>Promotion and approval-related events across environments.</td>
+          </tr>
+          <tr>
+            <td><strong class="cost-table-label">Settings</strong></td>
+            <td>Source control, webhook docs, policy library links; per-environment approval and cluster binding.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="cost-subsection">
-      <h3>Cost estimates table</h3>
+      <h3>Applications table</h3>
       <p>
-        The <strong>Cost estimates</strong> table on <strong>Overview</strong>
-        and <strong>Costs</strong> supports cascading filters for organization,
-        project, workspace, environment, and stack. Click a resource count to
-        open resource-level pricing details.
+        The overview and Applications tabs list each GitOps app with repository, environment, sync status,
+        health, last sync time, and revision. Status labels include <strong>Synced</strong>,
+        <strong>Out of Sync</strong>, <strong>Syncing</strong>, and <strong>Failed</strong>.
       </p>
 
       <div class="cost-table-wrapper">
@@ -349,24 +335,28 @@ permalink: /axio/operations/cost/
           </thead>
           <tbody>
             <tr>
-              <td>Organization / Project / Workspace / Environment / Stack</td>
-              <td>Hierarchy attribution from the scanned stack.</td>
+              <td>Application</td>
+              <td>Name and link to detail (<code>?view=applications&amp;app=&lt;id&gt;</code>).</td>
             </tr>
             <tr>
-              <td>TF workspace</td>
-              <td>Terraform workspace name within the stack.</td>
+              <td>Repository / path</td>
+              <td>Git remote and manifest path inside the repo.</td>
             </tr>
             <tr>
-              <td>Monthly</td>
-              <td>Estimated monthly cost for that row.</td>
+              <td>Environment</td>
+              <td>GitOps environment (cluster-bound deployment target).</td>
             </tr>
             <tr>
-              <td>Resources</td>
-              <td>Number of priced resources; click to open the detail dialog.</td>
+              <td>Sync status</td>
+              <td>Git desired state vs last successful reconciliation.</td>
             </tr>
             <tr>
-              <td>Savings</td>
-              <td>Potential monthly savings for that estimate.</td>
+              <td>Health</td>
+              <td>Last reconciled workload health on the cluster.</td>
+            </tr>
+            <tr>
+              <td>Revision</td>
+              <td>Short Git SHA or tag last synced.</td>
             </tr>
           </tbody>
         </table>
@@ -375,13 +365,13 @@ permalink: /axio/operations/cost/
 
   </section>
 
-  <section class="cost-section" id="cost-capabilities">
+  <section class="cost-section" id="gitops-capabilities">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">05</span>
       <div>
-        <h2>Cost management capabilities</h2>
-        <p>Scan infrastructure, optimize spend, and support financial reporting.</p>
+        <h2>GitOps capabilities</h2>
+        <p>Operate delivery safely at scale.</p>
       </div>
     </div>
 
@@ -391,29 +381,28 @@ permalink: /axio/operations/cost/
         <h3>What you can do</h3>
 
         <ul class="cost-check-list">
-          <li>Scan Terraform stacks on demand or on a Daily, Weekly, or Monthly schedule per stack.</li>
-          <li>Switch between <strong>Built-in pricing</strong> and <strong>Configured Infracost</strong> when integrated.</li>
-          <li>Sync cloud billing connectors and reconcile bills to attributed spend.</li>
-          <li>Compare costs against a previous scan baseline, including estimate and per-target deltas.</li>
-          <li>Review opportunities for rightsizing, idle waste, commitments, and cloud advisor findings.</li>
-          <li>Run <strong>Check for anomalies</strong> on the Anomalies tab (<code>cost:manage</code>).</li>
-          <li>Generate chargeback invoices (<code>cost:manage</code>) and download invoice CSV files (<code>cost:read</code>).</li>
-          <li>Create FinOps remediation tickets from opportunities (<code>cost:manage</code>).</li>
+          <li>Connect GitHub or GitLab under source-control integrations and list synced repositories.</li>
+          <li>Register GitOps applications with environment and cluster targets.</li>
+          <li>Trigger manual sync or rely on webhooks and auto-sync settings.</li>
+          <li>Review <strong>Sync History</strong> for failures (policy blocked, cluster not connected, manifest errors).</li>
+          <li>Approve or reject pending syncs on the <strong>Policies</strong> tab when you are an eligible approver.</li>
+          <li>Configure environments: required approvals, N-of-M approvers, <strong>block self-approval</strong> for production.</li>
+          <li>Drill into app detail for manifests, drift summary, and promotion panels.</li>
         </ul>
       </div>
 
       <aside class="cost-report-box">
         <div class="cost-report-heading">
           <span class="cost-report-icon" aria-hidden="true">▤</span>
-          <h3>Resource detail includes</h3>
+          <h3>Sync request detail includes</h3>
         </div>
 
         <ul>
-          <li>Per-resource monthly and annual cost.</li>
-          <li>Discovery source: provisioned Terraform state, workspace config cache, or repository IaC (preview).</li>
-          <li>Cost delta versus the previous scan.</li>
-          <li>Idle resource count and optimization recommendations.</li>
-          <li>Infracost badge when that engine was used.</li>
+          <li>Application and environment names.</li>
+          <li>Requested revision and sync strategy.</li>
+          <li>Policy report and whether the sync was blocked.</li>
+          <li>Approval progress (dual-control / N-of-M).</li>
+          <li>Drift summary when out of sync with live cluster.</li>
         </ul>
       </aside>
 
@@ -421,13 +410,13 @@ permalink: /axio/operations/cost/
 
   </section>
 
-  <section class="cost-section" id="cost-permissions">
+  <section class="cost-section" id="gitops-permissions">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">06</span>
       <div>
         <h2>Permissions</h2>
-        <p>Access is controlled by organization-level cost permissions.</p>
+        <p>Access is controlled by platform RBAC and environment approver lists.</p>
       </div>
     </div>
 
@@ -435,27 +424,34 @@ permalink: /axio/operations/cost/
       <table class="cost-table">
         <thead>
           <tr>
-            <th>Permission</th>
+            <th>Permission / rule</th>
             <th>Capability</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>cost:read</code></td>
+            <td><code>deploy:read</code></td>
             <td>
-              View Cost Explorer, including billing summaries, reconciliation
-              results, estimates, showback, the anomalies list, and invoice
-              lists and downloads.
+              View GitOps dashboard, applications, repositories, sync history, and approval queue (read-only).
             </td>
           </tr>
           <tr>
-            <td><code>cost:manage</code></td>
+            <td><code>deploy:write</code></td>
             <td>
-              Run stack scans, save scan schedules, sync cloud billing,
-              run reconciliation, generate chargeback invoices, capture
-              anomaly snapshots, acknowledge anomalies, configure alert
-              settings, and create or update FinOps remediations.
+              Create and update apps, trigger syncs, edit environment settings, decide approvals when assigned.
             </td>
+          </tr>
+          <tr>
+            <td><code>policies:read</code> / <code>policies:write</code></td>
+            <td>View or manage policy definitions evaluated before sync apply.</td>
+          </tr>
+          <tr>
+            <td><strong>Environment approvers</strong></td>
+            <td>Users or teams listed on the GitOps environment may approve syncs; self-approval blocked when configured.</td>
+          </tr>
+          <tr>
+            <td><strong>Owner / Admin</strong></td>
+            <td>Full platform configuration including integrations and RBAC.</td>
           </tr>
         </tbody>
       </table>
@@ -463,31 +459,29 @@ permalink: /axio/operations/cost/
 
   </section>
 
-  <section class="cost-section" id="cost-anomalies">
+  <section class="cost-section" id="drift-and-failures">
 
     <div class="cost-section-heading">
       <span class="cost-section-number">07</span>
       <div>
-        <h2>Anomalies</h2>
-        <p>Identify unexpected changes in cloud spending.</p>
+        <h2>Drift and sync failures</h2>
+        <p>Investigate out-of-sync apps and failed reconciliations.</p>
       </div>
     </div>
 
     <div class="cost-anomaly-panel">
       <div class="cost-anomaly-icon" aria-hidden="true">⌁</div>
       <div class="cost-anomaly-content">
-        <h3>Detect and investigate spend spikes</h3>
+        <h3>Drifted applications KPI</h3>
         <p>
-          On the <strong>Anomalies</strong> tab, click
-          <strong>Check for anomalies</strong> to capture a baseline
-          snapshot and compare current spend. This action requires
-          <code>cost:manage</code>.
+          The <strong>Drifted Applications</strong> KPI counts apps whose live cluster state does not match the
+          desired Git revision. Use app detail and the Policies approval queue to inspect <strong>drift summary</strong>
+          before approving a corrective sync.
         </p>
         <p>
-          Open anomalies show severity, dimension, source, previous
-          versus current amounts, and percentage change. Use
-          <strong>Acknowledge</strong> to close reviewed items
-          (<code>cost:manage</code>).
+          <strong>Sync failures</strong> increment when reconciliation errors occur (policy blocked, cluster
+          disconnected, manifest parse errors). They do not always mean user-visible outages—check health rings and
+          workload readiness separately.
         </p>
       </div>
     </div>
@@ -498,10 +492,9 @@ permalink: /axio/operations/cost/
         <strong>Recommended starting point</strong>
       </div>
       <p>
-        Run at least one <strong>stack scan</strong> and/or connect
-        <strong>cloud billing</strong> before relying on Showback,
-        Opportunities, or Anomalies. These views combine scan attribution,
-        inventory, and billing data when available.
+        Connect <strong>source control</strong>, register at least one <strong>fleet cluster</strong>, create a
+        non-production <strong>GitOps environment</strong>, then register your first application before enabling
+        production approvals or auto-sync.
       </p>
     </div>
 
@@ -509,17 +502,17 @@ permalink: /axio/operations/cost/
 
 </div>
 
-  <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
+<nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/axio/operations/drift/' | relative_url }}">
-       ← Drift Detection
+       href="{{ '/kaptan/developer-portal/applications/' | relative_url }}">
+       ← My Applications
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/operations/technical-debt/overview/' | relative_url }}">
-       Technical Debt →
+       href="{{ '/kaptan/developer-portal/pipelines/' | relative_url }}">
+       Pipelines →
     </a>
 
-  </nav>
+</nav>
 

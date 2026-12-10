@@ -377,18 +377,7 @@ Stats row: 7-day total · Daily avg · 30-day est. (sevenDayTotal, dailyAverage,
     </div>
   </div>
 
-  <div class="axio-manual-note">
-    <div class="axio-manual-note-icon">!</div>
-    <div>
-      <strong>Trust the data before executive reviews</strong>
-      <p>
-        Validate <strong>OpenCost</strong> reachability (Prometheus + in-cluster service) before sharing burn charts externally.
-        Cross-check top namespaces against <strong>Resource Atlas</strong> and savings math on <strong>Recommendations</strong>.
-        Register external billing in <strong>Cost Sources</strong> when you need invoice reconciliation—not from Cost Explorer alone.
-      </p>
-    </div>
-  </div>
-
+  
   <div class="axio-manual-best">
     <h3>Best practices</h3>
     <ul>

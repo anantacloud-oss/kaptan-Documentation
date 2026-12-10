@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Fleet from UI
+title: Fleet 
 parent: Platform
 nav_order: 2
 permalink: /kaptan/platform/fleet/kubernetes-fleet/

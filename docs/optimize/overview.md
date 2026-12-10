@@ -186,22 +186,6 @@ Open the **Kubernetes Optimization Center** to see estimated Kubernetes spend, s
   </div>
 
   <div class="axio-reference">
-    <div class="axio-reference-icon">&lt;/&gt;</div>
-    <div>
-      <strong>Optimize navigation map</strong>
-      <p>
-        From the sidebar under <strong>Optimize</strong>: <strong>Resource Atlas</strong> (inventory),
-        <strong>Cost Explorer</strong> (allocation and burn),
-        <strong>Cost Sources</strong> (billing ingestion),
-        <strong>Recommendations</strong> (rightsizing),
-        <strong>Smart Scheduling</strong> (off-hours),
-        <strong>Autoscaling</strong> (HPA/VPA health),
-        <strong>Remediation</strong> (applied actions),
-        <strong>Rules &amp; Policies</strong> (FinOps governance),
-        and <strong>Reports</strong> (exports). The Operations Hub cost card also links here when FinOps is configured.
-      </p>
-    </div>
-  </div>
 
   <div class="axio-best-practices">
     <h3>Best Practices</h3>

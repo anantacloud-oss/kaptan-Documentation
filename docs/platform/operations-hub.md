@@ -425,7 +425,7 @@ After you orient on the Operations Hub:
 class="nav-button previous"
 href="{{ '/kaptan/' | relative_url }}">
 
-← Platform overview
+← Kaptan overview
 
 </a>
 

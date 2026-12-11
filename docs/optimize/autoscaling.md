@@ -1,7 +1,7 @@
 ---
 layout: default
 nav_order: 7
-parent: Operations
+parent: Optimize
 title: Autoscaling
 permalink: /axio/optimize/autoscaling/
 ---
@@ -364,7 +364,7 @@ permalink: /axio/optimize/autoscaling/
       </div>
     </div>
 
-    <motion class="cost-engine-grid">
+    <div class="cost-engine-grid">
       <article class="cost-engine-card cost-engine-built-in">
         <div class="cost-engine-card-top">
           <span class="cost-engine-icon" aria-hidden="true">◇</span>

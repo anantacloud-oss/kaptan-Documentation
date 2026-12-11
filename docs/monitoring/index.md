@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Platform
+title: Monitoring
 nav_order: 7
 has_children: true
 permalink: /kaptan/monitoring/

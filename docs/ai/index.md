@@ -1,16 +1,16 @@
 ---
 layout: default
-title: AI
+title: Artificial Intelligence
 nav_order: 7
 has_children: true
-permalink: /axio/ai/
+permalink: /kaptan/ai/
 ---
 
 <script>
-window.location.replace("{{ '/axio/ai/assistant/' | relative_url }}");
+window.location.replace("{{ '/kaptan/ai/alops/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/axio/ai/assistant/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/kaptan/ai/alops/' | relative_url }}">
 </noscript>
 

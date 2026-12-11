@@ -3,7 +3,7 @@ layout: default
 nav_order: 1
 parent: Artificial Intelligence
 title: AIOps
-permalink: /axio/artificial-intelligence/aiops/
+permalink: /kaptan/ai/aiops/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">

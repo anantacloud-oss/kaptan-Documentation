@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Agents
-parent: AI
+parent: Artificial Intelligence
 nav_order: 2
 permalink: /axio/ai/agents/
 ---

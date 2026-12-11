@@ -7,9 +7,9 @@ permalink: /kaptan/monitoring/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/platform/overview/' | relative_url }}");
+window.location.replace("{{ '/kaptan/monitoring/overview/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/platform/overview/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/kaptan/monitoring/overview/' | relative_url }}">
 </noscript>

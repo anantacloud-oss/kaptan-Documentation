@@ -1,6 +1,6 @@
 ---
 layout: default
-nav_order: 2
+nav_order: 9
 parent: Optimize
 title: Rules & Policies
 permalink: /axio/optimize/rules-policies/

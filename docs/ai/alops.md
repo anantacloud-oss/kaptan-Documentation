@@ -557,12 +557,12 @@ The AIOps experience centers on four operational lanes:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/axio/artificial-intelligence/' | relative_url }}">
-        ← Artificial Intelligence
+        href="{{ '/kaptan/developer-portal/plugins/' | relative_url }}">
+        ← Plugins
     </a>
 
     <a class="nav-button next"
-        href="{{ '/axio/artificial-intelligence/agents/' | relative_url }}">
+        href="{{ '/kaptan/artificial-intelligence/agents/' | relative_url }}">
         Agents →
     </a>
 

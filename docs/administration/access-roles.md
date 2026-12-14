@@ -19,7 +19,7 @@ permalink: /administration/access/
 
   <div class="info-banner">
     <span class="info-icon">ⓘ</span>
-    <span>Open <strong>Administration → Access &amp; roles</strong> in the sidebar (<code>/administration/access</code>) <span class="separator">•</span> User invitations and directory membership are managed under <strong>Users</strong> and <strong>Groups</strong> <span class="separator">•</span> Policy engines that gate changes live under <strong>Governance</strong></span>
+    <span>Open <strong>Administration → Access &amp; roles</strong> in the sidebar <span class="separator">•</span> User invitations and directory membership are managed under <strong>Users</strong> and <strong>Groups</strong> <span class="separator">•</span> Policy engines that gate changes live under <strong>Governance</strong></span>
   </div>
 
   <section>
@@ -37,7 +37,7 @@ permalink: /administration/access/
           </tr>
           <tr>
             <td>Read RBAC catalog (built-in matrix + tenant custom roles)</td>
-            <td><code>GET /api/rbac/catalog</code> — authenticated session</td>
+            <td>authenticated session</td>
           </tr>
           <tr>
             <td>Dashboard, list/create/edit/delete custom roles, assign or revoke supplemental roles, break-glass grants</td>

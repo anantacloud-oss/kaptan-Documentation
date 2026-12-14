@@ -2,7 +2,7 @@
 layout: default
 title: Integration Hub
 parent: Administration
-nav_order: 9
+nav_order: 1
 permalink: /kaptan/administration/integration-hub/
 ---
 

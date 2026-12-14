@@ -3,7 +3,7 @@ layout: default
 title: Dashboards
 parent: Monitoring
 nav_order: 8
-permalink: /kaptan/monitoring/dashboards/
+permalink: /monitoring/dashboards/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
@@ -435,7 +435,7 @@ After you orient on Dashboards:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/monitoring/applications/' | relative_url }}">
+href="{{ '/monitoring/applications/' | relative_url }}">
 
 ← Applications
 
@@ -443,7 +443,7 @@ href="{{ '/kaptan/monitoring/applications/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/administration/integration-hub/' | relative_url }}">
+href="{{ '/administration/integration-hub/' | relative_url }}">
 
 Integration Hub →
 

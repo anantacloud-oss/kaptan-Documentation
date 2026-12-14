@@ -3,7 +3,7 @@ layout: default
 nav_order: 2
 parent: Developer Portal
 title: My Applications
-permalink: /kaptan/developer-portal/applications/
+permalink: /developer-portal/applications/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/drift-detection.css' | relative_url }}">
@@ -342,12 +342,12 @@ The detail header polls about every **12 seconds** while the tab is visible to r
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/developer-portal/catalog/' | relative_url }}">
+        href="{{ '/developer-portal/catalog/' | relative_url }}">
         ← Catalog
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/developer-portal/gitops/' | relative_url }}">
+        href="{{ '/developer-portal/gitops/' | relative_url }}">
         GitOps →
     </a>
 

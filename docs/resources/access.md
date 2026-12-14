@@ -3,7 +3,7 @@ layout: default
 nav_order: 6
 parent: Resources
 title: Access
-permalink: /kaptan/resources/access/
+permalink: /resources/access/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -655,12 +655,12 @@ roleRef:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/resources/storage/' | relative_url }}">
+        href="{{ '/resources/storage/' | relative_url }}">
         ← Storage
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/resources/reliability/' | relative_url }}">
+        href="{{ '/resources/reliability/' | relative_url }}">
         Reliability →
     </a>
 

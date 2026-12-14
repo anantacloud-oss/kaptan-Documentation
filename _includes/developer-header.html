@@ -1,0 +1,109 @@
+<header class="ac-nav" id="ac-developer-nav">
+  <div class="ac-shell ac-nav-inner">
+
+    <a class="ac-brand"
+       href="{{ '/' | relative_url }}"
+       aria-label="AnantaCloud Developer Home">
+
+      <img
+        class="ac-brand-mark"
+        src="{{ '/assets/images/anantacloud-logo.png' | relative_url }}"
+        alt="AnantaCloud"
+        width="40"
+        height="40"
+      >
+
+      <span class="ac-brand-text">
+        <span class="ac-brand-name">AnantaCloud</span>
+        <span class="ac-brand-suffix">Developer</span>
+      </span>
+    </a>
+
+    <nav class="ac-nav-links" aria-label="Primary navigation">
+
+      <details class="ac-dropdown">
+
+        <summary class="ac-dropdown-toggle">
+          Products
+          <svg width="12" height="12"
+               viewBox="0 0 12 12"
+               aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </summary>
+
+        <div class="ac-dropdown-panel">
+
+          <div class="ac-dropdown-banner">
+            <img
+              src="{{ '/assets/images/anantacloud-logo.png' | relative_url }}"
+              alt=""
+              width="28"
+              height="28"
+            >
+
+            <div>
+              <strong>AnantaCloud Toolkit</strong>
+              <p>Explore docs and product paths across the platform.</p>
+            </div>
+          </div>
+
+          <p class="ac-dropdown-label">Products</p>
+
+          <div class="ac-dropdown-grid">
+
+            <a href="{{ '/axio/' | relative_url }}"
+               class="ac-dropdown-item">
+
+              <span class="ac-dropdown-icon ac-dropdown-icon--axio">
+                <img src="{{ '/assets/images/axio-logo.png' | relative_url }}"
+                     alt="" width="28" height="28">
+              </span>
+
+              <span class="ac-dropdown-copy">
+                <strong>Axio</strong>
+                <span>Intelligent platform engineering control plane</span>
+              </span>
+            </a>
+
+            <span class="ac-dropdown-item is-soon"
+                  aria-disabled="true">
+
+              <span class="ac-dropdown-icon ac-dropdown-icon--trustary">
+                <img src="{{ '/assets/images/trustary-logo.png' | relative_url }}"
+                     alt="" width="28" height="28">
+              </span>
+
+              <span class="ac-dropdown-copy">
+                <strong>Trustary <em>Coming soon</em></strong>
+                <span>Secure container registry and artifact governance</span>
+              </span>
+            </span>
+
+            <a href="{{ '/kaptan/' | relative_url }}"
+               class="ac-dropdown-item">
+
+              <span class="ac-dropdown-icon ac-dropdown-icon--kaptan">
+                <img src="{{ '/assets/images/kaptan-logo.png' | relative_url }}"
+                     alt="" width="55" height="40">
+              </span>
+
+              <span class="ac-dropdown-copy">
+                <strong>Kaptan</strong>
+                <span>Kubernetes operations and cluster lifecycle</span>
+              </span>
+            </a>
+
+          </div>
+        </div>
+
+      </details>
+    </nav>
+
+  </div>
+</header>

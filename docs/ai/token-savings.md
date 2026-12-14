@@ -3,7 +3,7 @@ layout: default
 title: Token savings
 parent: Artificial Intelligence
 nav_order: 6
-permalink: /kaptan/ai/token-saving/
+permalink: /ai/token-saving/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-prompt-library.css' | relative_url }}">
@@ -162,12 +162,12 @@ permalink: /kaptan/ai/token-saving/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/ai/mcp-servers/' | relative_url }}">
+       href="{{ '/ai/mcp-servers/' | relative_url }}">
        ← MCP Servers
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/monitoring/overview/' | relative_url }}">
+       href="{{ '/monitoring/overview/' | relative_url }}">
        Monitoring overview →
     </a>
 

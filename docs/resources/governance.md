@@ -569,8 +569,8 @@ spec:
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/explorer/' | relative_url }}">
-        Resource Explorer →
+        href="{{ '/kaptan/security/vulnerabilities/' | relative_url }}">
+        Vulnerabilities →
     </a>
 
 </div>

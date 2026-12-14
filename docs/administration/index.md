@@ -3,13 +3,13 @@ layout: default
 title: Administration
 nav_order: 9
 has_children: true
-permalink: /kaptan/administration/
+permalink: /administration/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/administration/integration-hub/' | relative_url }}");
+window.location.replace("{{ '/administration/integration-hub/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/administration/integration-hub/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/administration/integration-hub/' | relative_url }}">
 </noscript>

@@ -3,7 +3,7 @@ layout: default
 title: Monitoring overview
 parent: Monitoring
 nav_order: 1
-permalink: /kaptan/monitoring/overview/
+permalink: /monitoring/overview/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">
@@ -367,12 +367,12 @@ permalink: /kaptan/monitoring/overview/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/ai/token-policy/' | relative_url }}">
+        href="{{ '/ai/token-policy/' | relative_url }}">
         ← Token savings
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/monitoring/prometheus/' | relative_url }}">
+        href="{{ '/monitoring/prometheus/' | relative_url }}">
         Prometheus →
     </a>
 

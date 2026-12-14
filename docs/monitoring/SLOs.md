@@ -3,7 +3,7 @@ layout: default
 title: SLOs
 parent: Monitoring
 nav_order: 5
-permalink: /kaptan/monitoring/slos/
+permalink: /monitoring/slos/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
@@ -460,7 +460,7 @@ After SLOs are defined and evaluated:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/monitoring/traces/' | relative_url }}">
+href="{{ '/monitoring/traces/' | relative_url }}">
 
 ← Traces
 
@@ -468,7 +468,7 @@ href="{{ '/kaptan/monitoring/traces/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/monitoring/alerts/' | relative_url }}">
+href="{{ '/monitoring/alerts/' | relative_url }}">
 
 Alerts →
 

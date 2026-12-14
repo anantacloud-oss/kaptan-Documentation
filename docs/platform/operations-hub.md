@@ -3,7 +3,7 @@ layout: default
 title: Kubernetes Operations Hub
 parent: Platform
 nav_order: 1
-permalink: /kaptan/platform/kubernetes-operations-hub/
+permalink: /platform/kubernetes-operations-hub/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
@@ -423,7 +423,7 @@ After you orient on the Operations Hub:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/' | relative_url }}">
+href="{{ '/' | relative_url }}">
 
 ← Kaptan overview
 
@@ -431,7 +431,7 @@ href="{{ '/kaptan/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/platform/fleet/kubernetes-fleet/' | relative_url }}">
+href="{{ '/platform/fleet/kubernetes-fleet/' | relative_url }}">
 
 Fleet inventory →
 

@@ -3,7 +3,7 @@ layout: default
 nav_order: 8
 parent: Resources
 title: Governance
-permalink: /kaptan/resources/governance/
+permalink: /resources/governance/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -564,12 +564,12 @@ spec:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/resources/reliability/' | relative_url }}">
+        href="{{ '/resources/reliability/' | relative_url }}">
         ← Reliability
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/security/vulnerabilities/' | relative_url }}">
+        href="{{ '/security/vulnerabilities/' | relative_url }}">
         Vulnerabilities →
     </a>
 

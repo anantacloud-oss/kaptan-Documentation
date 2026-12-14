@@ -3,7 +3,7 @@ layout: default
 title: MCP Servers
 parent: Artificial Intelligence
 nav_order: 5
-permalink: /kaptan/ai/mcp-servers/
+permalink: /ai/mcp-servers/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-prompt-library.css' | relative_url }}">
@@ -170,12 +170,12 @@ permalink: /kaptan/ai/mcp-servers/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/axio/ai/prompt-library/' | relative_url }}">
+       href="{{ '/ai/prompt-library/' | relative_url }}">
        ← Prompts
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/ai/token-saving/' | relative_url }}">
+       href="{{ '/ai/token-saving/' | relative_url }}">
        Token savings →
     </a>
 

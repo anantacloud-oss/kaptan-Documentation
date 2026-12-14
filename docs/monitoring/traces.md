@@ -3,7 +3,7 @@ layout: default
 title: Traces
 parent: Monitoring
 nav_order: 4
-permalink: /kaptan/monitoring/traces/
+permalink: /monitoring/traces/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">
@@ -349,12 +349,12 @@ permalink: /kaptan/monitoring/traces/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/monitoring/logs/' | relative_url }}">
+        href="{{ '/monitoring/logs/' | relative_url }}">
         ← Logs
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/monitoring/slos/' | relative_url }}">
+        href="{{ '/monitoring/slos/' | relative_url }}">
         SLOs →
     </a>
 

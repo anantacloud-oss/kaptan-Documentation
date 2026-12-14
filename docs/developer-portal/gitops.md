@@ -3,7 +3,7 @@ layout: default
 nav_order: 3
 parent: Developer Portal
 title: GitOps
-permalink: /kaptan/developer-portal/gitops/
+permalink: /developer-portal/gitops/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -505,12 +505,12 @@ permalink: /kaptan/developer-portal/gitops/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/developer-portal/applications/' | relative_url }}">
+       href="{{ '/developer-portal/applications/' | relative_url }}">
        ← My Applications
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/developer-portal/plugins/' | relative_url }}">
+       href="{{ '/developer-portal/plugins/' | relative_url }}">
        Plugins →
     </a>
 

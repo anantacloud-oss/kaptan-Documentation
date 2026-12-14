@@ -3,7 +3,7 @@ layout: default
 nav_order: 7
 parent: Optimize
 title: Autoscaling
-permalink: /kaptan/optimize/autoscaling/
+permalink: /optimize/autoscaling/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -507,12 +507,12 @@ permalink: /kaptan/optimize/autoscaling/
   <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/optimize/smart-scheduling/' | relative_url }}">
+       href="{{ '/optimize/smart-scheduling/' | relative_url }}">
        ← Smart Scheduling
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/optimize/remediation/' | relative_url }}">
+       href="{{ '/optimize/remediation/' | relative_url }}">
        Remediation →
     </a>
 

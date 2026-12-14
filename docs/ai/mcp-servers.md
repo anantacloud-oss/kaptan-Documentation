@@ -175,7 +175,7 @@ permalink: /kaptan/ai/mcp-servers/
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/ai/token-policy/' | relative_url }}">
+       href="{{ '/axio/ai/token-saving/' | relative_url }}">
        Token savings →
     </a>
 

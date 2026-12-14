@@ -3,7 +3,7 @@ layout: default
 title: Token savings
 parent: Artificial Intelligence
 nav_order: 6
-permalink: /kaptan/ai/token-policy/
+permalink: /kaptan/ai/token-saving/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-prompt-library.css' | relative_url }}">

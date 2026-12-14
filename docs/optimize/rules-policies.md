@@ -3,7 +3,7 @@ layout: default
 nav_order: 9
 parent: Optimize
 title: Rules & Policies
-permalink: /kaptan/optimize/rules-policies/
+permalink: /optimize/rules-policies/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/drift-detection.css' | relative_url }}">
@@ -288,12 +288,12 @@ Scheduling and FinOps inventory also honor shorthand keys <code>shutdown-eligibl
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/optimize/remediation/' | relative_url }}">
+        href="{{ '/optimize/remediation/' | relative_url }}">
         ← Remediation
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/optimize/reports/' | relative_url }}">
+        href="{{ '/optimize/reports/' | relative_url }}">
         Reports →
     </a>
 

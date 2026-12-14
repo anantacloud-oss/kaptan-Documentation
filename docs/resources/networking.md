@@ -4,7 +4,7 @@ title: Networking
 parent: Resources
 nav_order: 3
 has_toc: false
-permalink: /kaptan/resources/networking/
+permalink: /resources/networking/
 ---
 
 # Networking
@@ -352,7 +352,7 @@ spec:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/resources/workloads/' | relative_url }}">
+href="{{ '/resources/workloads/' | relative_url }}">
 
 ← Workloads
 
@@ -360,7 +360,7 @@ href="{{ '/kaptan/resources/workloads/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/resources/configuration/' | relative_url }}">
+href="{{ '/resources/configuration/' | relative_url }}">
 
 Configuration →
 

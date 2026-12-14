@@ -4,7 +4,7 @@ title: Configuration
 parent: Resources
 nav_order: 4
 has_toc: false
-permalink: /kaptan/resources/configuration/
+permalink: /resources/configuration/
 ---
 
 # Configuration
@@ -478,7 +478,7 @@ stringData:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/resources/networking/' | relative_url }}">
+href="{{ '/resources/networking/' | relative_url }}">
 
 ← Networking
 
@@ -486,7 +486,7 @@ href="{{ '/kaptan/resources/networking/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/resources/storage/' | relative_url }}">
+href="{{ '/resources/storage/' | relative_url }}">
 
 Storage →
 

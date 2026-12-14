@@ -535,12 +535,12 @@ permalink: /kaptan/optimize/remediation/
   <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/axio/optimize/autoscaling/' | relative_url }}">
+       href="{{ '/kaptan/optimize/autoscaling/' | relative_url }}">
        ← Autoscaling
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/optimize/rules-policies/' | relative_url }}">
+       href="{{ '/kaptan/optimize/rules-policies/' | relative_url }}">
        Rules &amp; Policies →
     </a>
 

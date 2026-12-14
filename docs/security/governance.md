@@ -3,7 +3,7 @@ layout: default
 nav_order: 3
 parent: Security
 title: Governance
-permalink: /kaptan/security/governance/
+permalink: /security/governance/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -608,12 +608,12 @@ Policy content and enforcement span three engines plus operational wrappers:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/security/images/' | relative_url }}">
+        href="{{ '/security/images/' | relative_url }}">
         ← Images
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/developer-portal/catalog/' | relative_url }}">
+        href="{{ '/developer-portal/catalog/' | relative_url }}">
         Catalog →
     </a>
 

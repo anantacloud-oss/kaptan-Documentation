@@ -307,3 +307,219 @@ body {
     font-size: 16px;
   }
 }
+
+
+
+
+
+
+/* =========================================
+   Products Dropdown - Updated Design
+   ========================================= */
+
+.ac-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 10001;
+
+  width: 520px;
+  padding: 18px;
+
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 18px;
+
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+/* Toolkit Banner */
+
+.ac-dropdown-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 14px;
+  margin-bottom: 18px;
+
+  background: #f8fafc;
+  border: 1px solid #e1e7ef;
+  border-radius: 13px;
+}
+
+.ac-dropdown-banner img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ac-dropdown-banner strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #101828;
+}
+
+.ac-dropdown-banner p {
+  margin: 3px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Products Heading */
+
+.ac-dropdown-label {
+  margin: 16px 0 12px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8491a5;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Product List */
+
+.ac-dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.ac-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 10px;
+  border-radius: 12px;
+
+  text-decoration: none !important;
+  color: var(--ac-header-text) !important;
+
+  transition: background 0.2s ease;
+}
+
+a.ac-dropdown-item:hover {
+  background: #f8fafc;
+}
+
+/* Product Icon Backgrounds */
+
+.ac-dropdown-icon {
+  width: 50px;
+  min-width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.ac-dropdown-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Axio */
+
+.ac-dropdown-icon--axio {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+
+/* Trustary */
+
+.ac-dropdown-icon--trustary {
+  background: rgba(20, 184, 166, 0.12);
+  border-color: rgba(20, 184, 166, 0.22);
+}
+
+/* Kaptan */
+
+.ac-dropdown-icon--kaptan {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+/* Product Text */
+
+.ac-dropdown-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ac-dropdown-copy strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: #101828;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ac-dropdown-copy > span {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* Coming Soon */
+
+.ac-dropdown-copy em {
+  font-size: 12px;
+  font-weight: 600;
+  font-style: normal;
+
+  padding: 3px 9px;
+  border-radius: 999px;
+
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.ac-dropdown-item.is-soon {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .ac-dropdown-panel {
+    position: fixed;
+    top: calc(var(--ac-header-height) + 5px);
+    left: 10px;
+    right: 10px;
+
+    width: auto;
+    max-width: 520px;
+    margin-left: auto;
+
+    max-height: calc(100vh - var(--ac-header-height) - 20px);
+    overflow-y: auto;
+  }
+
+  .ac-dropdown-banner strong {
+    font-size: 14px;
+  }
+
+  .ac-dropdown-copy strong {
+    font-size: 15px;
+  }
+
+  .ac-dropdown-copy > span {
+    font-size: 13px;
+  }
+}
+

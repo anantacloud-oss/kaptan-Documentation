@@ -3,7 +3,7 @@ layout: default
 title: Applications
 parent: Monitoring
 nav_order: 7
-permalink: /kaptan/monitoring/applications/
+permalink: /monitoring/applications/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">
@@ -351,12 +351,12 @@ permalink: /kaptan/monitoring/applications/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/monitoring/alerts/' | relative_url }}">
+        href="{{ '/monitoring/alerts/' | relative_url }}">
         ← Alerts
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/monitoring/dashboards/' | relative_url }}">
+        href="{{ '/monitoring/dashboards/' | relative_url }}">
         Dashboards →
     </a>
 

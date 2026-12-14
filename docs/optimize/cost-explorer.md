@@ -3,7 +3,7 @@ layout: default
 title: Cost Explorer
 parent: Optimize
 nav_order: 3
-permalink: /kaptan/optimize/cost-explorer/
+permalink: /optimize/cost-explorer/
 ---
 
 
@@ -453,7 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/optimize/resource-atlas/' | relative_url }}">
+href="{{ '/optimize/resource-atlas/' | relative_url }}">
 
 ← Resource Atlas
 
@@ -461,7 +461,7 @@ href="{{ '/kaptan/optimize/resource-atlas/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/optimize/cost-sources/' | relative_url }}">
+href="{{ '/optimize/cost-sources/' | relative_url }}">
 
 Cost Sources →
 

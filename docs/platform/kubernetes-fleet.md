@@ -3,7 +3,7 @@ layout: default
 title: Fleet 
 parent: Platform
 nav_order: 2
-permalink: /kaptan/platform/fleet/kubernetes-fleet/
+permalink: /platform/fleet/kubernetes-fleet/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/workspace-ui.css' | relative_url }}">
@@ -368,12 +368,12 @@ permalink: /kaptan/platform/fleet/kubernetes-fleet/
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/platform/kubernetes-operations-hub/' | relative_url }}">
+        href="{{ '/platform/kubernetes-operations-hub/' | relative_url }}">
         ← Kubernetes Operations Hub
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/optimize/overview/' | relative_url }}">
+        href="{{ '/optimize/overview/' | relative_url }}">
         Optimize Overview →
     </a>
 

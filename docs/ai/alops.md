@@ -3,7 +3,7 @@ layout: default
 nav_order: 1
 parent: Artificial Intelligence
 title: AIOps
-permalink: /kaptan/ai/alops/
+permalink: /ai/alops/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -557,12 +557,12 @@ The AIOps experience centers on four operational lanes:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/developer-portal/plugins/' | relative_url }}">
+        href="{{ '/developer-portal/plugins/' | relative_url }}">
         ← Plugins
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/artificial-intelligence/agents/' | relative_url }}">
+        href="{{ '/artificial-intelligence/agents/' | relative_url }}">
         Agents →
     </a>
 

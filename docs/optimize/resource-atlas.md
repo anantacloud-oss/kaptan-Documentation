@@ -3,7 +3,7 @@ layout: default
 nav_order: 2
 parent: Optimize
 title: Resource Atlas
-permalink: /kaptan/optimize/resource-atlas/
+permalink: /optimize/resource-atlas/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -455,12 +455,12 @@ permalink: /kaptan/optimize/resource-atlas/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/optimize/overview/' | relative_url }}">
+       href="{{ '/optimize/overview/' | relative_url }}">
        ← Optimize Overview
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/optimize/cost-explorer/' | relative_url }}">
+       href="{{ '/optimize/cost-explorer/' | relative_url }}">
        Cost Explorer →
     </a>
 

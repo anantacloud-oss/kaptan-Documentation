@@ -1,0 +1,309 @@
+/* =========================================
+   AnantaCloud Developer Global Header
+   ========================================= */
+
+:root {
+  --ac-header-height: 76px;
+  --ac-header-bg: #f1f5fa;
+  --ac-header-text: #101828;
+  --ac-header-muted: #52627a;
+  --ac-header-blue: #2453b5;
+}
+
+.ac-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+
+  width: 100%;
+  min-height: var(--ac-header-height);
+
+  background: var(--ac-header-bg);
+  border-bottom: 1px solid #dce4ef;
+
+  font-family: "Figtree", Arial, sans-serif;
+  color: var(--ac-header-text);
+
+  box-sizing: border-box;
+}
+
+.ac-nav *,
+.ac-nav *::before,
+.ac-nav *::after {
+  box-sizing: border-box;
+}
+
+.ac-shell {
+  width: min(100% - 48px, 1440px);
+  margin-inline: auto;
+}
+
+.ac-nav-inner {
+  min-height: var(--ac-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ac-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ac-header-text) !important;
+  text-decoration: none !important;
+}
+
+.ac-brand-mark {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.ac-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.ac-brand-name {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.ac-brand-suffix {
+  font-size: 20px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.ac-nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.ac-dropdown {
+  position: relative;
+}
+
+.ac-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+
+  cursor: pointer;
+  list-style: none;
+
+  font-size: 16px;
+  font-weight: 600;
+  color: #34445d;
+}
+
+.ac-dropdown-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ac-dropdown-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.ac-dropdown[open] .ac-dropdown-toggle svg {
+  transform: rotate(180deg);
+}
+
+.ac-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 390px;
+  padding: 18px;
+
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+}
+
+.ac-dropdown-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.ac-dropdown-banner img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.ac-dropdown-banner strong {
+  font-size: 14px;
+}
+
+.ac-dropdown-banner p {
+  margin: 3px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.ac-dropdown-label {
+  margin: 16px 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8a96a8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.ac-dropdown-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.ac-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+
+  border-radius: 9px;
+  text-decoration: none !important;
+  color: var(--ac-header-text) !important;
+
+  transition: background 0.2s ease;
+}
+
+.ac-dropdown-item:hover {
+  background: #f2f6fc;
+}
+
+.ac-dropdown-icon {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-dropdown-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ac-dropdown-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ac-dropdown-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ac-dropdown-copy > span {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.ac-dropdown-copy em {
+  font-size: 10px;
+  color: #64748b;
+  font-style: normal;
+}
+
+.ac-dropdown-item.is-soon {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Push documentation below the fixed header */
+
+body {
+  padding-top: var(--ac-header-height) !important;
+}
+
+/* Keep sidebar below the global header */
+
+.side-bar {
+  top: var(--ac-header-height) !important;
+  height: calc(100vh - var(--ac-header-height)) !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  :root {
+    --ac-header-height: 68px;
+  }
+
+  .ac-shell {
+    width: calc(100% - 28px);
+  }
+
+  .ac-nav-inner {
+    gap: 8px;
+  }
+
+  .ac-brand {
+    gap: 7px;
+  }
+
+  .ac-brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ac-brand-name {
+    font-size: 17px;
+  }
+
+  .ac-brand-suffix {
+    font-size: 14px;
+  }
+
+  .ac-dropdown-toggle {
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+
+  .ac-dropdown-panel {
+    position: fixed;
+    top: calc(var(--ac-header-height) + 5px);
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: 420px;
+    margin-left: auto;
+    max-height: calc(100vh - var(--ac-header-height) - 20px);
+    overflow-y: auto;
+  }
+
+  .side-bar {
+    top: var(--ac-header-height) !important;
+    height: calc(100vh - var(--ac-header-height)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .ac-brand-suffix {
+    display: none;
+  }
+
+  .ac-brand-name {
+    font-size: 16px;
+  }
+}

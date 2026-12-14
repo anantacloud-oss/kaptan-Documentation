@@ -2,7 +2,7 @@
 layout: default
 title: Notifications & Alerts
 parent: Administration
-nav_order: 11
+nav_order: 3
 permalink: /kaptan/administration/notifications/
 ---
 

@@ -3,13 +3,13 @@ layout: default
 title: Platform
 nav_order: 2
 has_children: true
-permalink: /kaptan/platform/
+permalink: /platform/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/platform/kubernetes-operations-hub/' | relative_url }}");
+window.location.replace("{{ '/platform/kubernetes-operations-hub/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/platform/kubernetes-operations-hub/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/platform/kubernetes-operations-hub/' | relative_url }}">
 </noscript>

@@ -3,7 +3,7 @@ layout: default
 title: Users
 parent: Administration
 nav_order: 6
-permalink: /kaptan/administration/users/
+permalink: /administration/users/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/users.css' | relative_url }}">
@@ -225,12 +225,12 @@ permalink: /kaptan/administration/users/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/api-keys/' | relative_url }}">
+       href="{{ '/administration/api-keys/' | relative_url }}">
        ← API keys
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/groups/' | relative_url }}">
+       href="{{ '/administration/groups/' | relative_url }}">
        Groups →
     </a>
 

@@ -3,7 +3,7 @@ layout: default
 title: Integration Hub
 parent: Administration
 nav_order: 1
-permalink: /kaptan/administration/integration-hub/
+permalink: /administration/integration-hub/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/audit-logs.css' | relative_url }}">
@@ -220,12 +220,12 @@ permalink: /kaptan/administration/integration-hub/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/monitoring/dashboards/' | relative_url }}">
+       href="{{ '/monitoring/dashboards/' | relative_url }}">
        ← Dashboards
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/subscription/' | relative_url }}">
+       href="{{ '/administration/subscription/' | relative_url }}">
        Subscription & licenses →
     </a>
 

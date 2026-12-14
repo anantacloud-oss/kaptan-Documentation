@@ -2,7 +2,7 @@
 layout: default
 title: Audit logs
 parent: Administration
-nav_order: 9
+nav_order: 10
 permalink: /kaptan/administration/audit/
 ---
 

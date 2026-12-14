@@ -3,7 +3,7 @@ layout: default
 title: Subscription & licenses
 parent: Administration
 nav_order: 2
-permalink: /kaptan/administration/subscription/
+permalink: /administration/subscription/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/iac-engines.css' | relative_url }}">
@@ -216,12 +216,12 @@ permalink: /kaptan/administration/subscription/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/integration-hub/' | relative_url }}">
+       href="{{ '/administration/integration-hub/' | relative_url }}">
        ← Integration Hub
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/api-keys/' | relative_url }}">
+       href="{{ '/administration/api-keys/' | relative_url }}">
        API Keys →
     </a>
 

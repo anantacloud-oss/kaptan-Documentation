@@ -443,9 +443,9 @@ href="{{ '/kaptan/monitoring/applications/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/monitoring/overview/' | relative_url }}">
+href="{{ '/kaptan/administration/integration-hub/' | relative_url }}">
 
-Monitoring overview →
+Integration Hub →
 
 </a>
 

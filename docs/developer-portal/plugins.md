@@ -496,5 +496,10 @@ permalink: /kaptan/developer-portal/plugins/
        ← GitOps
     </a>
 
+     <a class="nav-button next"
+        href="{{ '/kaptan/ai/alops/' | relative_url }}">
+        AlOps →
+    </a>
+
 
 </nav>

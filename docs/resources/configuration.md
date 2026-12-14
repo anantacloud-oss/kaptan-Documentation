@@ -156,7 +156,7 @@ permalink: /kaptan/resources/configuration/
 
                 <div class="sync-step-circle">5</div>
 
-                <motion class="sync-step-content">
+                    <div class="sync-step-content">
 
                     <h3>Create from a template</h3>
 

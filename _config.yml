@@ -4,7 +4,7 @@ description: Documentation for Kaptan
 theme: just-the-docs
 
 url: "https://developer.anantacloud.com"
-baseurl: "/kaptan"
+baseurl: ""
 
 permalink: pretty
 

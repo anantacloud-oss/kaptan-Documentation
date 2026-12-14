@@ -3,7 +3,7 @@ layout: default
 nav_order: 7
 parent: Optimize
 title: Autoscaling
-permalink: /axio/optimize/autoscaling/
+permalink: /kaptan/optimize/autoscaling/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">

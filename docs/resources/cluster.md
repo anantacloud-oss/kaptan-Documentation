@@ -4,7 +4,7 @@ title: Cluster resources
 has_toc: false
 parent: Resources
 nav_order: 1
-permalink: /kaptan/resources/cluster/
+permalink: /resources/cluster/
 ---
 
 # Cluster resources
@@ -300,7 +300,7 @@ metadata:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/resources/' | relative_url }}">
+href="{{ '/resources/' | relative_url }}">
 
 ← Resources
 
@@ -308,7 +308,7 @@ href="{{ '/kaptan/resources/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/resources/workloads/' | relative_url }}">
+href="{{ '/resources/workloads/' | relative_url }}">
 
 Workloads →
 

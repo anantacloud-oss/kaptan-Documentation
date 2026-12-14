@@ -183,8 +183,8 @@ permalink: /kaptan/administration/notifications/
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/audit-logs/' | relative_url }}">
-       Audit Logs →
+       href="{{ '/kaptan/administration/access/' | relative_url }}">
+       Access & roles →
     </a>
 
 </nav>

@@ -3,7 +3,7 @@ layout: default
 nav_order: 10
 parent: Optimize
 title: Reports
-permalink: /kaptan/optimize/reports/
+permalink: /optimize/reports/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -529,12 +529,12 @@ The dashboard and **Exports** tab surface the following outputs:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/optimize/rules-policies/' | relative_url }}">
+        href="{{ '/optimize/rules-policies/' | relative_url }}">
         ← Rules &amp; Policies
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/resources/cluster/' | relative_url }}">
+        href="{{ '/resources/cluster/' | relative_url }}">
         Cluster Resources →
     </a>
 

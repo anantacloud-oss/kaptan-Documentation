@@ -2,7 +2,7 @@
 layout: default
 title: "Kaptan: Unified Kubernetes Operations Platform"
 description: "Kaptan is an open-core Kubernetes operations and platform engineering control plane by Ananta Cloud that unifies cluster operations, GitOps, policy, observability, workflows, and AI into a single developer experience."
-permalink: /kaptan/
+permalink: /
 nav_order: 1
 ---
 

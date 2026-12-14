@@ -3,7 +3,7 @@ layout: default
 title: Prometheus
 parent: Monitoring
 nav_order: 2
-permalink: /kaptan/monitoring/prometheus/
+permalink: /monitoring/prometheus/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/project-ui.css' | relative_url }}">
@@ -421,7 +421,7 @@ After Prometheus is healthy:
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/monitoring/overview/' | relative_url }}">
+href="{{ '/monitoring/overview/' | relative_url }}">
 
 ← Monitoring overview
 
@@ -429,7 +429,7 @@ href="{{ '/kaptan/monitoring/overview/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/monitoring/traces/' | relative_url }}">
+href="{{ '/monitoring/traces/' | relative_url }}">
 
 Traces →
 

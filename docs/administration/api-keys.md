@@ -3,7 +3,7 @@ layout: default
 title: API Keys
 parent: Administration
 nav_order: 5
-permalink: /kaptan/administration/api-keys/
+permalink: /administration/api-keys/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/mfa.css' | relative_url }}">
@@ -199,12 +199,12 @@ permalink: /kaptan/administration/api-keys/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/access/' | relative_url }}">
+       href="{{ '/administration/access/' | relative_url }}">
        ← Access &amp; roles
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/users/' | relative_url }}">
+       href="{{ '/administration/users/' | relative_url }}">
        Users →
     </a>
 

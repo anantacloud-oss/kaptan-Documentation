@@ -3,7 +3,7 @@ layout: default
 nav_order: 8
 parent: Optimize
 title: Remediation
-permalink: /kaptan/optimize/remediation/
+permalink: /optimize/remediation/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -535,12 +535,12 @@ permalink: /kaptan/optimize/remediation/
   <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/optimize/autoscaling/' | relative_url }}">
+       href="{{ '/optimize/autoscaling/' | relative_url }}">
        ← Autoscaling
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/optimize/rules-policies/' | relative_url }}">
+       href="{{ '/optimize/rules-policies/' | relative_url }}">
        Rules &amp; Policies →
     </a>
 

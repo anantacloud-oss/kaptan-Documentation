@@ -3,7 +3,7 @@ layout: default
 title: Agents
 parent: Artificial Intelligence
 nav_order: 2
-permalink: /kaptan/ai/agents/
+permalink: /ai/agents/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/assistant.css' | relative_url }}">
@@ -156,12 +156,12 @@ permalink: /kaptan/ai/agents/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptanartificial-intelligence/alops/' | relative_url }}">
+       href="{{ '/artificial-intelligence/alops/' | relative_url }}">
        ← AIOps
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/ai/gateway/' | relative_url }}">
+       href="{{ '/ai/gateway/' | relative_url }}">
        Gateway →
     </a>
 

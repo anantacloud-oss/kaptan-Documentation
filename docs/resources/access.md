@@ -155,7 +155,7 @@ Access resources fall into namespace-scoped and cluster-scoped kinds:
       <div><strong>RoleBindings</strong><span><code>/resources/rolebindings</code> · <code>rolebinding-pod-reader</code></span></div>
       <div><strong>ClusterRoles</strong><span><code>/resources/clusterroles</code> · <code>clusterrole-view-nodes</code></span></div>
       <div><strong>ClusterRoleBindings</strong><span><code>/resources/clusterrolebindings</code> · <code>clusterrolebinding-view-nodes</code></span></div>
-    </motion>
+    </div>
 
     <div class="approval-callout approval-callout-info">
       <span class="approval-callout-symbol" aria-hidden="true">i</span>

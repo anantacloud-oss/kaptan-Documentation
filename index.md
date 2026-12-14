@@ -16,7 +16,7 @@ Kaptan unifies Kubernetes day-two operations, fleet management, governance, secu
 
 <div style="display:flex; gap:18px; flex-wrap:wrap; margin:20px 0;">
 
-<a href="/platform/overview/"
+<a href="/kaptan/platform/kubernetes-operations-hub/"
 class="btn btn-green">
 Get Started
 </a>

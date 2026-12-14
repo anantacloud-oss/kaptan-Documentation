@@ -535,7 +535,7 @@ The dashboard and **Exports** tab surface the following outputs:
 
     <a class="nav-button next"
         href="{{ '/kaptan/resources/cluster/' | relative_url }}">
-         →
+        Cluster Resources →
     </a>
 
 </div>

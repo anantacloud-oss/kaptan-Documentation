@@ -3,7 +3,7 @@ layout: default
 nav_order: 7
 parent: Resources
 title: Reliability
-permalink: /kaptan/resources/reliability/
+permalink: /resources/reliability/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/drift-detection.css' | relative_url }}">
@@ -366,12 +366,12 @@ spec:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/resources/access/' | relative_url }}">
+        href="{{ '/resources/access/' | relative_url }}">
         ← Access
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/resources/governance/' | relative_url }}">
+        href="{{ '/resources/governance/' | relative_url }}">
         Governance →
     </a>
 

@@ -3,7 +3,7 @@ layout: default
 nav_order: 5
 parent: Optimize
 title: Recommendations
-permalink: /kaptan/optimize/recommendations/
+permalink: /optimize/recommendations/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -479,12 +479,12 @@ permalink: /kaptan/optimize/recommendations/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/optimize/cost-sources/' | relative_url }}">
+       href="{{ '/optimize/cost-sources/' | relative_url }}">
        ← Cost Sources
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/optimize/smart-scheduling/' | relative_url }}">
+       href="{{ '/optimize/smart-scheduling/' | relative_url }}">
        Smart Scheduling →
     </a>
 

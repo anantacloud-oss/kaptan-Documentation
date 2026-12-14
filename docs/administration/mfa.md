@@ -2,7 +2,7 @@
 layout: default
 title: MFA
 parent: Administration
-nav_order: 12
+nav_order: 8
 permalink: /kaptan/administration/mfa/
 ---
 

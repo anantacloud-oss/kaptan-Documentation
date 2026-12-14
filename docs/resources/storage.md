@@ -3,7 +3,7 @@ layout: default
 nav_order: 5
 parent: Resources
 title: Storage
-permalink: /kaptan/resources/storage/
+permalink: /resources/storage/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">
@@ -475,12 +475,12 @@ spec:
   <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/resources/configuration/' | relative_url }}">
+       href="{{ '/resources/configuration/' | relative_url }}">
        ← Configuration
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/resources/access/' | relative_url }}">
+       href="{{ '/resources/access/' | relative_url }}">
        Access →
     </a>
 

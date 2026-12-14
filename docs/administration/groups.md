@@ -3,7 +3,7 @@ layout: default
 title: Groups
 parent: Administration
 nav_order: 7
-permalink: /kaptan/administration/groups/
+permalink: /administration/groups/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/groups.css' | relative_url }}">
@@ -185,12 +185,12 @@ permalink: /kaptan/administration/groups/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/users/' | relative_url }}">
+       href="{{ '/administration/users/' | relative_url }}">
        ← Users
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/mfa/' | relative_url }}">
+       href="{{ '/administration/mfa/' | relative_url }}">
        MFA →
     </a>
 

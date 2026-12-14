@@ -3,7 +3,7 @@ layout: default
 title: Audit logs
 parent: Administration
 nav_order: 10
-permalink: /kaptan/administration/audit/
+permalink: /administration/audit/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/audit-logs.css' | relative_url }}">
@@ -205,7 +205,7 @@ permalink: /kaptan/administration/audit/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
   <a class="nav-button previous"
-     href="{{ '/kaptan/administration/runners/' | relative_url }}">
+     href="{{ '/administration/runners/' | relative_url }}">
      ← Runners
   </a>
 

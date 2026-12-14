@@ -2,7 +2,7 @@
 layout: default
 title: Users
 parent: Administration
-nav_order: 10
+nav_order: 6
 permalink: /kaptan/administration/users/
 ---
 

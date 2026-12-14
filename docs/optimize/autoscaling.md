@@ -507,12 +507,12 @@ permalink: /kaptan/optimize/autoscaling/
   <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/axio/optimize/smart-scheduling/' | relative_url }}">
+       href="{{ '/kaptan/optimize/smart-scheduling/' | relative_url }}">
        ← Smart Scheduling
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/optimize/remediation/' | relative_url }}">
+       href="{{ '/kaptan/optimize/remediation/' | relative_url }}">
        Remediation →
     </a>
 

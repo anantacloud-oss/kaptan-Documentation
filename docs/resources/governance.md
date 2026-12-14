@@ -331,9 +331,9 @@ The sidebar **Governance** group includes two namespaced kinds:
       a new team namespace.
     </p>
 
-    <motion class="approval-callout approval-callout-info">
+    <div class="approval-callout approval-callout-info">
       <span class="approval-callout-symbol" aria-hidden="true">↗</span>
-      <motion>
+      <div>
         <strong>Reliability interaction</strong>
         <p>
           HPAs that increase replicas consume additional quota. See
@@ -342,8 +342,8 @@ The sidebar **Governance** group includes two namespaced kinds:
           </a>
           when scaling appears blocked despite healthy metrics.
         </p>
-      </motion>
-    </motion>
+      </div>
+    </div>
 
   </section>
 
@@ -513,10 +513,10 @@ spec:
     <div class="approval-notification-grid">
       <div class="approval-notification-item">
         <span class="approval-notification-icon">◉</span>
-        <motion>
+        <div>
           <strong>Kubernetes quotas</strong>
           <p>Enforced by kube-apiserver admission; configured in these workspaces.</p>
-        </motion>
+        </div>
       </div>
       <div class="approval-notification-item">
         <span class="approval-notification-icon">✉</span>
@@ -527,10 +527,10 @@ spec:
       </div>
       <div class="approval-notification-item">
         <span class="approval-notification-icon">↗</span>
-        <motion>
+        <div>
           <strong>Resource Explorer</strong>
           <p>Broader kinds and YAML workflows at <code>/explorer</code>.</p>
-        </motion>
+        </div>
       </div>
     </motion>
 

@@ -3,7 +3,7 @@ layout: default
 nav_order: 10
 parent: Optimize
 title: Reports
-permalink: /axio/optimize/reports/
+permalink: /kaptan/optimize/reports/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">

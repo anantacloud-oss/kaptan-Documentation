@@ -149,7 +149,7 @@ Access resources fall into namespace-scoped and cluster-scoped kinds:
 
     <h3 class="approval-subheading">Routes and starter templates</h3>
 
-    <motion class="approval-field-grid">
+    <div class="approval-field-grid">
       <div><strong>ServiceAccounts</strong><span><code>/resources/serviceaccounts</code> · <code>serviceaccount-app</code></span></div>
       <div><strong>Roles</strong><span><code>/resources/roles</code> · <code>role-pod-reader</code></span></div>
       <div><strong>RoleBindings</strong><span><code>/resources/rolebindings</code> · <code>rolebinding-pod-reader</code></span></div>

@@ -489,7 +489,7 @@ permalink: /kaptan/optimize/smart-scheduling/
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/optimize/autoscaling/' | relative_url }}">
+       href="{{ '/kaptan/optimize/autoscaling/' | relative_url }}">
        Autoscaling →
     </a>
 

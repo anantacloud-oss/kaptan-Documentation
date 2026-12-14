@@ -532,7 +532,7 @@ spec:
           <p>Broader kinds and YAML workflows at <code>/explorer</code>.</p>
         </div>
       </div>
-    </motion>
+    </div>
 
     <div class="approval-callout approval-callout-info">
       <span class="approval-callout-symbol" aria-hidden="true">i</span>
@@ -556,7 +556,7 @@ spec:
         Set LimitRanges for sane defaults, ResourceQuotas for capacity budgets, then onboard
         workloads under Resources → Workloads.
       </p>
-    </motion>
+    </div>
   </footer>
 
 </div>

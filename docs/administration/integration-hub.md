@@ -220,13 +220,13 @@ permalink: /kaptan/administration/integration-hub/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/' | relative_url }}">
-       ← Administration
+       href="{{ '/kaptan/monitoring/dashboards/' | relative_url }}">
+       ← Dashboards
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/audit-logs/' | relative_url }}">
-       Audit Logs →
+       href="{{ '/kaptan/administration/subscription/' | relative_url }}">
+       Subscription & licenses →
     </a>
 
 </nav>

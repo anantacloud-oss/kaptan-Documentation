@@ -209,9 +209,4 @@ permalink: /kaptan/administration/audit/
      ← Runners
   </a>
 
-  <a class="nav-button next"
-     href="{{ '/kaptan/administration/integrations/' | relative_url }}">
-     Integration Hub →
-  </a>
-
 </nav>

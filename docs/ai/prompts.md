@@ -3,7 +3,7 @@ layout: default
 title: AI Prompts
 parent: Artificial Intelligence
 nav_order: 4
-permalink: /kaptan/ai/prompt-library/
+permalink: /kaptan/ai/prompts/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-model-platform.css' | relative_url }}">
@@ -331,12 +331,12 @@ permalink: /kaptan/ai/prompt-library/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/axio/ai/gateway/' | relative_url }}">
+       href="{{ '/kaptan/ai/gateway/' | relative_url }}">
        ← Gateway
     </a>
 
     <a class="nav-button next"
-       href="{{ '/axio/ai/mcp-servers/' | relative_url }}">
+       href="{{ '/kaptan/ai/mcp-servers/' | relative_url }}">
        MCP Servers →
     </a>
 

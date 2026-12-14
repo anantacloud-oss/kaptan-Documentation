@@ -3,7 +3,7 @@ layout: default
 title: Notifications & Alerts
 parent: Administration
 nav_order: 3
-permalink: /kaptan/administration/notifications/
+permalink: /administration/notifications/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/iac-engines.css' | relative_url }}">
@@ -178,12 +178,12 @@ permalink: /kaptan/administration/notifications/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/subscription/' | relative_url }}">
+       href="{{ '/administration/subscription/' | relative_url }}">
        ← Subscription &amp; licenses
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/access/' | relative_url }}">
+       href="{{ '/administration/access/' | relative_url }}">
        Access & roles →
     </a>
 

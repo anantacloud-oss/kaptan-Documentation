@@ -429,9 +429,9 @@ href="{{ '/kaptan/monitoring/overview/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/monitoring/logs/' | relative_url }}">
+href="{{ '/kaptan/monitoring/traces/' | relative_url }}">
 
-Logs →
+Traces →
 
 </a>
 

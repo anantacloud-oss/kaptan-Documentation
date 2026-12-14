@@ -3,7 +3,7 @@ layout: default
 title: Access & Roles
 parent: Administration
 nav_order: 4
-permalink: /kaptan/administration/access/
+permalink: /administration/access/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/integration.css' | relative_url }}">
@@ -271,12 +271,12 @@ permalink: /kaptan/administration/access/
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/administration/subscription/' | relative_url }}">
+       href="{{ '/administration/subscription/' | relative_url }}">
        ← Subscription &amp; licenses
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/administration/users/' | relative_url }}">
+       href="{{ '/administration/users/' | relative_url }}">
        Users →
     </a>
 

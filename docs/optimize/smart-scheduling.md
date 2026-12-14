@@ -489,8 +489,8 @@ permalink: /kaptan/optimize/smart-scheduling/
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/security/vulnerabilities/' | relative_url }}">
-       Vulnerabilities →
+       href="{{ '/axio/optimize/autoscaling/' | relative_url }}">
+       Autoscaling →
     </a>
 
 </nav>

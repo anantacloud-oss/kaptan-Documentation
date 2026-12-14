@@ -2,7 +2,7 @@
 layout: default
 title: API Keys
 parent: Administration
-nav_order: 9
+nav_order: 5
 permalink: /kaptan/administration/api-keys/
 ---
 

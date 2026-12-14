@@ -3,7 +3,7 @@ layout: default
 nav_order: 8
 parent: Optimize
 title: Remediation
-permalink: /axio/optimize/remediation/
+permalink: /kaptan/optimize/remediation/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cost-explorer.css' | relative_url }}">

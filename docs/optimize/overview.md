@@ -3,7 +3,7 @@ layout: default
 title: Optimize Overview
 parent: Optimize
 nav_order: 1
-permalink: /kaptan/optimize/overview/
+permalink: /optimize/overview/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/stack-axio.css' | relative_url }}">
@@ -276,7 +276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <a
 class="nav-button previous"
-href="{{ '/kaptan/platform/fleet/kubernetes-fleet/' | relative_url }}">
+href="{{ '/platform/fleet/kubernetes-fleet/' | relative_url }}">
 
 ← Fleet
 
@@ -284,7 +284,7 @@ href="{{ '/kaptan/platform/fleet/kubernetes-fleet/' | relative_url }}">
 
 <a
 class="nav-button next"
-href="{{ '/kaptan/optimize/resource-atlas/' | relative_url }}">
+href="{{ '/optimize/resource-atlas/' | relative_url }}">
 
 Resource Atlas →
 

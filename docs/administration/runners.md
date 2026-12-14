@@ -2,7 +2,7 @@
 layout: default
 title: Runners
 parent: Administration
-nav_order: 7
+nav_order: 9
 permalink: /kaptan/administration/runners/
 ---
 

@@ -3,7 +3,7 @@ layout: default
 nav_order: 1
 parent: Developer Portal
 title: Catalog
-permalink: /kaptan/developer-portal/catalog/
+permalink: /developer-portal/catalog/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -612,12 +612,12 @@ Entries are driven by the <strong>marketplace</strong> and connected repository 
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/security/governance/' | relative_url }}">
+        href="{{ '/security/governance/' | relative_url }}">
         ← Governance
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/developer-portal/applications/' | relative_url }}">
+        href="{{ '/developer-portal/applications/' | relative_url }}">
         My Application →
     </a>
 

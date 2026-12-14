@@ -529,13 +529,13 @@ The dashboard and **Exports** tab surface the following outputs:
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/axio/optimize/rules-policies/' | relative_url }}">
+        href="{{ '/kaptan/optimize/rules-policies/' | relative_url }}">
         ← Rules &amp; Policies
     </a>
 
     <a class="nav-button next"
-        href="{{ '/axio/optimize/' | relative_url }}">
-        Optimize Overview →
+        href="{{ '/kaptan/resources/cluster/' | relative_url }}">
+         →
     </a>
 
 </div>

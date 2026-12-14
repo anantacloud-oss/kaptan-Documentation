@@ -3,13 +3,13 @@ layout: default
 title: Resources
 nav_order: 4
 has_children: true
-permalink: /kaptan/resources/
+permalink: /resources/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/resources/cluster/' | relative_url }}");
+window.location.replace("{{ '/resources/cluster/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/resources/cluster/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/resources/cluster/' | relative_url }}">
 </noscript>

@@ -3,13 +3,13 @@ layout: default
 title: Monitoring
 nav_order: 8
 has_children: true
-permalink: /kaptan/monitoring/
+permalink: /monitoring/
 ---
 
 <script>
-window.location.replace("{{ '/kaptan/monitoring/overview/' | relative_url }}");
+window.location.replace("{{ '/monitoring/overview/' | relative_url }}");
 </script>
 
 <noscript>
-  <meta http-equiv="refresh" content="0; url={{ '/kaptan/monitoring/overview/' | relative_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/monitoring/overview/' | relative_url }}">
 </noscript>

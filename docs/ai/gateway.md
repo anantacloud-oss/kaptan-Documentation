@@ -3,7 +3,7 @@ layout: default
 title: AI Gateway
 parent: Artificial Intelligence
 nav_order: 3
-permalink: /kaptan/ai/gateway/
+permalink: /ai/gateway/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/ai-mcp-servers.css' | relative_url }}">
@@ -224,12 +224,12 @@ The Configuration tab (admin) edits the same fields exposed on
 <nav class="page-navigation cost-page-navigation" aria-label="Documentation navigation">
 
     <a class="nav-button previous"
-       href="{{ '/kaptan/ai/agents/' | relative_url }}">
+       href="{{ '/ai/agents/' | relative_url }}">
        ← Agents
     </a>
 
     <a class="nav-button next"
-       href="{{ '/kaptan/ai/prompts/' | relative_url }}">
+       href="{{ '/ai/prompts/' | relative_url }}">
        AI Prompts →
     </a>
 

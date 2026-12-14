@@ -3,7 +3,7 @@ layout: default
 nav_order: 2
 parent: Security
 title: Images
-permalink: /kaptan/security/images/
+permalink: /security/images/
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/approvals.css' | relative_url }}">
@@ -587,12 +587,12 @@ Each row represents a <strong>repository</strong> on the cluster (newest tag sho
 <div class="page-navigation">
 
     <a class="nav-button previous"
-        href="{{ '/kaptan/security/vulnerabilities/' | relative_url }}">
+        href="{{ '/security/vulnerabilities/' | relative_url }}">
         ← Vulnerabilities
     </a>
 
     <a class="nav-button next"
-        href="{{ '/kaptan/security/governance/' | relative_url }}">
+        href="{{ '/security/governance/' | relative_url }}">
         Governance →
     </a>
 

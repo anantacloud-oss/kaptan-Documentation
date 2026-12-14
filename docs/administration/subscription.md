@@ -2,7 +2,7 @@
 layout: default
 title: Subscription & licenses
 parent: Administration
-nav_order: 10
+nav_order: 2
 permalink: /kaptan/administration/subscription/
 ---
 

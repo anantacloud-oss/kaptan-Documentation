@@ -2,7 +2,7 @@
 layout: default
 title: Groups
 parent: Administration
-nav_order: 11
+nav_order: 7
 permalink: /kaptan/administration/groups/
 ---
 

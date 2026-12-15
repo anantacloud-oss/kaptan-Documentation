@@ -551,34 +551,44 @@ a.ac-dropdown-item:hover {
 
 
 
-.ac-dropdown-panel {
-  position: absolute;
-  top: calc(100% + 12px);
-  /* Align dropdown below Products */
-  left: 0;
-  right: auto;
-  width: 520px;
-  max-width: calc(100vw - 24px);
-  padding: 18px;
-  background: #ffffff;
-  border: 1px solid #e1e7ef;
-  border-radius: 18px;
-  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+
+/* =========================================
+   Fix Products Dropdown Position
+   ========================================= */
+
+.ac-nav-links {
+  position: relative !important;
+  display: flex;
+  align-items: center;
 }
 
+.ac-nav-links .ac-dropdown {
+  position: relative !important;
+}
 
+.ac-nav-links .ac-dropdown-panel {
+  position: absolute !important;
 
+  top: calc(100% + 12px) !important;
+  left: 0 !important;
+  right: auto !important;
+
+  width: 520px;
+  max-width: calc(100vw - 24px);
+
+  margin: 0;
+  z-index: 10001;
+}
+
+/* Mobile positioning */
 @media (max-width: 768px) {
-  .ac-dropdown-panel {
-    position: fixed;
-    top: calc(var(--ac-header-height) + 5px);
-    left: 10px;
-    right: 10px;
+  .ac-nav-links .ac-dropdown-panel {
+    position: fixed !important;
+    top: calc(var(--ac-header-height) + 5px) !important;
+    left: 10px !important;
+    right: 10px !important;
     width: auto;
     max-width: 520px;
     margin-left: auto;
-    max-height: calc(100vh - var(--ac-header-height) - 20px);
-    overflow-y: auto;
   }
 }
-

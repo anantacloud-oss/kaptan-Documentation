@@ -523,3 +523,24 @@ a.ac-dropdown-item:hover {
   }
 }
 
+
+
+
+
+
+
+.ac-nav-inner {
+  min-height: var(--ac-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+
+.ac-nav-links {
+  display: flex;
+  align-items: center;
+  margin-left: 50px;
+}
+

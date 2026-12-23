@@ -257,7 +257,7 @@ best practices.
 
 <div class="community-links">
 
-<a href="https://github.com/anantacloud/kubernetes-ops">
+<a href="https://github.com/anantacloud-oss">
 <img src="{{ '/assets/icons/github.png' | relative_url }}">
 GitHub
 </a>

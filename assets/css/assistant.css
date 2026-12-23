@@ -454,3 +454,20 @@
     border-radius: 9px;
   }
 }
+
+
+
+.ai-assistant-page .ai-mode-row {
+  display: grid;
+  grid-template-columns: 240px 350px minmax(300px, 1fr);
+  gap: 0;
+  width: 100%;
+  align-items: stretch;
+}
+
+.ai-assistant-page .ai-mode-row > * {
+  min-width: 0;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
